@@ -12,10 +12,25 @@ const nextConfig: NextConfig = {
         destination: '/range/feisty-korean-crispo',
         permanent: true,
       },
+      // Design drafts for the founders. Static files live in public/designs.
+      {
+        source: '/designs',
+        destination: '/designs/index.html',
+        permanent: false,
+      },
+      {
+        source: '/design-:n(\\d+)',
+        destination: '/designs/design-:n/index.html',
+        permanent: false,
+      },
     ];
   },
   async headers() {
     return [
+      {
+        source: '/designs/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
       {
         source: '/(.*)',
         headers: [

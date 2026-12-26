@@ -1,0 +1,173 @@
+/* ==========================================================================
+   Home: cover, contents, foreword, spreads, before you order.
+   Mobile first. Breakpoints sit where the content breaks: 720 and 1020.
+   ========================================================================== */
+
+.noscript { padding: 20px var(--gutter); background: var(--coral); color: var(--clinker); }
+
+/* ---------- cover ---------- */
+.cover { position: relative; background: var(--lav); padding-top: 28px; }
+.cover__inner { max-width: 1240px; margin-inline: auto; padding-inline: var(--gutter); display: grid; gap: 36px; align-items: end; position: relative; z-index: 1; }
+.cover__text { display: grid; gap: 18px; justify-items: start; align-self: center; padding-bottom: 8px; }
+.cover__note { font-size: 1.625rem; transform: rotate(-2deg); transform-origin: left center; color: var(--teal); }
+.cover h1 { font-size: clamp(3.25rem, 13.2vw, 6.5rem); line-height: .96; letter-spacing: -.012em; }
+.cover h1 span { display: block; }
+.cover__lede { max-width: 30rem; font-size: 1.125rem; }
+.cover__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.cover__price { font-size: .9375rem; color: var(--teal); }
+
+.house { position: relative; width: min(86%, 380px); margin: 0 auto; }
+.house__chimney { position: absolute; right: 17%; top: 0; width: 9%; height: 52px; background: var(--navy); }
+.house__roof { display: block; height: 44px; margin-top: 12px; background: var(--navy); clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+.house__body { background: var(--navy); padding: 6px 7% 26px; position: relative; z-index: 1; }
+.house__sign { font-family: var(--f-head); color: var(--lav); text-align: center; font-size: 1.0625rem; margin: 0 0 14px; }
+.house__windows { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.win { position: relative; display: block; overflow: hidden; background: var(--tint); }
+.win img { width: 100%; height: auto; transition: transform .35s; }
+.win:hover img { transform: scale(1.04); }
+.win__veil { position: absolute; inset: 0; background: var(--navy); opacity: .45; animation: lights-on .5s ease forwards; animation-delay: calc(var(--i, 0) * .07s); }
+.win:hover .win__veil, .win:focus-visible .win__veil { opacity: 0; animation: none; }
+.win__no { position: absolute; left: 0; top: 0; min-width: 28px; padding: 1px 8px 2px; background: var(--navy); color: var(--lav); font-family: var(--f-head); font-size: 1.125rem; line-height: 1.3; }
+.house :focus-visible { outline-color: var(--lav); }
+@keyframes lights-on { from { opacity: .7; } to { opacity: 0; } }
+.house__plant { position: absolute; bottom: 0; height: 56px; width: auto; z-index: 2; }
+.house__plant--l { left: -22px; }
+.house__plant--r { right: -22px; }
+
+.cover__ground { position: relative; z-index: 0; height: 45px; margin-top: -1px; background: var(--navy); }
+.cover__ground::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 30px; background: url("../../kit/art/fence-tile-navy.svg") repeat-x left bottom / auto 28px; }
+
+@media (min-width: 720px) {
+  .cover { padding-top: 48px; }
+  .house__plant { height: 76px; }
+  .house__plant--l { left: -60px; }
+  .house__plant--r { right: -60px; }
+}
+@media (min-width: 1020px) {
+  .cover__inner { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 64px; }
+  .cover__ground { height: 56px; }
+  .cover__text { margin-bottom: 64px; }
+  .house { width: 100%; max-width: 380px; margin-right: 24px; }
+}
+
+/* ---------- contents ---------- */
+.contents { padding: 64px 0 80px; }
+.contents__grid { display: grid; gap: 32px; }
+.contents h2 { font-size: clamp(3.25rem, 11vw, 5.75rem); margin-bottom: 14px; }
+.contents__intro > p:first-of-type { max-width: 26rem; }
+.contents__fine { margin-top: 12px; font-size: .875rem; color: var(--teal); }
+.toc { border-top: 2px solid var(--navy); }
+.toc__row { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; grid-template-areas: "thumb name name" "thumb price add"; gap: 2px 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--ink-line); }
+.toc__no { display: none; }
+.toc__thumb { grid-area: thumb; align-self: start; display: block; background: var(--tint); }
+.toc__name { grid-area: name; display: grid; gap: 0; }
+.toc__name a { font-family: var(--f-head); font-size: clamp(1.625rem, 6vw, 2.25rem); line-height: 1.08; text-decoration: none; justify-self: start; padding-block: 2px; }
+.toc__name a:hover { text-decoration: underline; text-decoration-color: var(--flav); text-decoration-thickness: 2px; }
+.toc__taste { font-size: .9375rem; color: var(--teal); }
+.toc__lead { display: none; }
+.toc__price { grid-area: price; font-weight: 600; }
+.toc__add { grid-area: add; min-width: 88px; }
+@media (min-width: 720px) {
+  .toc__row { grid-template-columns: 36px 72px minmax(0, 1fr) 64px 96px; grid-template-areas: "no thumb name price add"; gap: 0 20px; padding: 18px 0; }
+  .toc__no { display: block; grid-area: no; font-family: var(--f-head); font-size: 2.25rem; line-height: 1; color: var(--flav); }
+  .toc__price { text-align: right; }
+}
+@media (min-width: 900px) {
+  .contents { padding: 96px 0 112px; }
+  .contents__grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.7fr); gap: 72px; align-items: start; }
+  .contents__intro { position: sticky; top: calc(var(--header-h) + 32px); }
+}
+
+/* ---------- foreword (a dark page, like the guidelines' chapter openers) ---------- */
+.foreword { background: var(--navy); color: var(--lav); padding-top: 72px; }
+.foreword__grid { display: grid; gap: 32px; padding-bottom: 64px; }
+.foreword__label { font-family: var(--f-body); font-weight: 600; font-size: .9375rem; color: var(--mauve); margin-bottom: 16px; }
+.foreword__lead { font-family: var(--f-head); font-size: clamp(2.25rem, 7.2vw, 4.5rem); line-height: 1.04; max-width: 14em; text-wrap: balance; }
+.foreword__text { display: grid; gap: 18px; max-width: 32rem; align-content: start; }
+.foreword__close { font-family: var(--f-head); font-size: 2rem; line-height: 1.1; color: var(--mauve); margin-top: 8px; }
+.foreword .dashes { margin-bottom: 18px; }
+@media (min-width: 900px) {
+  .foreword { padding-top: 112px; }
+  .foreword__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 80px; padding-bottom: 96px; align-items: start; }
+  .foreword__text { padding-top: 40px; }
+}
+
+/* ---------- spreads ---------- */
+#windows { padding-top: 56px; }
+.spread__sep { margin-block: 48px; }
+.page--plate { background: var(--tint); padding: 36px var(--gutter) 40px; display: grid; place-items: center; }
+.page--text { position: relative; overflow: hidden; background: var(--paper); padding: 34px var(--gutter) 44px; }
+
+.plate { width: min(100%, 440px); }
+@media (min-width: 720px) and (max-width: 1019px) { .plate { width: min(100%, 360px); } }
+.plate__frame { position: relative; background: var(--navy); padding: 12px 12px 22px; border-radius: var(--r-page); }
+.plate__frame img { width: 100%; height: auto; background: var(--tint); }
+.plate__veil { position: absolute; left: 12px; right: 12px; top: 12px; bottom: 22px; background: var(--navy); opacity: .3; transition: opacity .5s ease; }
+.is-lit .plate__veil { opacity: 0; }
+.plate__cap { margin: 18px auto 0; max-width: 20ch; text-align: center; font-size: 1.5rem; color: var(--navy); }
+
+.folio { position: relative; font-weight: 500; font-size: .9375rem; color: var(--teal); }
+.spread__title { position: relative; font-size: clamp(2.875rem, 12vw, 4.75rem); margin: 8px 0 24px; max-width: 8.5em; }
+.story { position: relative; font-size: clamp(1.25rem, 5.2vw, 1.5rem); line-height: 1.6; max-width: 24em; }
+.story::first-letter { font-family: var(--f-head); float: left; font-size: 4.4em; line-height: .78; padding: .08em .1em 0 0; color: var(--flav); }
+.taste { position: relative; margin-top: 22px; font-family: var(--f-head); font-size: clamp(1.625rem, 6vw, 2.125rem); line-height: 1.1; color: var(--flav); }
+
+.buy { position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 22px; margin-top: 30px; padding-top: 26px; border-top: 4px double var(--flav); }
+.buy__pack { width: 112px; aspect-ratio: 702 / 1100; align-self: start; }
+.buy__pack img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 8px rgba(6, 11, 40, .28)); }
+.buy__ctl { display: grid; gap: 12px; align-content: start; }
+.buy__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; line-height: 1.3; }
+.buy__price strong { font-size: 1.75rem; font-weight: 600; }
+.buy__price span { font-size: .875rem; color: var(--teal); }
+.buy__notes { display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; }
+.buy__notes:hover { text-decoration-thickness: 2px; text-decoration-color: var(--flav); }
+
+.turn { position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--ink-line); }
+.turn a { display: grid; gap: 0; min-height: 44px; padding: 4px 0; text-decoration: none; }
+.turn__small { font-size: .875rem; color: var(--teal); }
+.turn__small.hand { font-size: 1.3125rem; color: var(--navy); }
+.turn__name { font-family: var(--f-head); font-size: 1.375rem; line-height: 1.15; }
+.turn__next { text-align: right; }
+.turn a:hover .turn__name { text-decoration: underline; text-decoration-color: var(--flav); text-decoration-thickness: 2px; text-underline-offset: .15em; }
+
+@media (min-width: 720px) {
+  .buy { grid-template-columns: 150px minmax(0, 1fr); gap: 32px; }
+  .buy__pack { width: 150px; }
+  .page--plate { padding-block: 56px; }
+  .page--text { padding-block: 48px 56px; }
+}
+@media (min-width: 1020px) {
+  .spread { padding-inline: var(--gutter); }
+  .book { position: relative; display: grid; grid-template-columns: 1fr 1fr; max-width: 1240px; margin-inline: auto; min-height: 720px; border-radius: var(--r-page); box-shadow: 0 1px 0 rgba(6, 11, 40, .3), 0 34px 44px -30px rgba(6, 11, 40, .55); }
+  .book::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 72px; transform: translateX(-50%); pointer-events: none; background: linear-gradient(90deg, transparent, rgba(6, 11, 40, .13) 50%, transparent); }
+  .spread--plate-right .page--plate { order: 2; }
+  .page--plate { padding: 72px 56px; }
+  .page--text { padding: 64px 64px 56px; display: flex; flex-direction: column; }
+  .page--text .turn { margin-top: auto; }
+  .page--text .buy { margin-bottom: 40px; }
+  .spread--plate-left .page--text { padding-left: 80px; }
+  .spread--plate-right .page--text { padding-right: 80px; }
+  #windows { padding-top: 96px; }
+  .spread__sep { margin-block: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plate__veil, .win__veil { display: none; }
+}
+
+/* ---------- before you order ---------- */
+.order { padding-top: 88px; background: var(--lav); }
+.order__grid { display: grid; gap: 28px; }
+.order h2 { font-size: clamp(3rem, 10vw, 5.25rem); }
+.notes { border-top: 2px solid var(--navy); }
+.notes__row { display: grid; gap: 4px; padding: 18px 0; border-bottom: 1px solid var(--ink-line); }
+.notes dt { font-weight: 600; }
+.notes dd { margin: 0; max-width: 36rem; }
+.notes__row--offer { background: var(--mauve); margin-inline: calc(var(--gutter) * -.35); padding-inline: calc(var(--gutter) * .35); border-bottom-color: transparent; }
+.order__ground { display: flex; align-items: flex-end; gap: 0; margin-top: 72px; padding-inline: 0; }
+.order__ground img { height: 76px; width: auto; flex: none; margin-inline: clamp(8px, 4vw, 56px); position: relative; z-index: 1; }
+.order__fence { flex: 1; height: 30px; background: url("../../kit/art/fence-tile-navy.svg") repeat-x left bottom / auto 28px; }
+@media (min-width: 900px) {
+  .order { padding-top: 120px; }
+  .order__grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: 72px; align-items: start; }
+  .notes__row { grid-template-columns: 170px minmax(0, 1fr); gap: 24px; }
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Midnight designs</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face { font-family: Elsie; src: url(kit/fonts/elsie.woff2); }
+@font-face { font-family: Poppins; src: url(kit/fonts/poppins-400.woff2); }
+@font-face { font-family: Poppins; font-weight: 600; src: url(kit/fonts/poppins-600.woff2); }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f6f5ff; color: #060b28; font: 1rem/1.55 Poppins, sans-serif; }
+main { max-width: 1320px; margin: auto; padding: 48px clamp(18px, 4vw, 48px) 96px; }
+h1, h2 { font-family: Elsie, serif; font-weight: 400; line-height: 1.1; margin: 0; }
+h1 { font-size: clamp(2.5rem, 6vw, 4rem); }
+main > p { max-width: 38rem; margin: 12px 0 0; }
+ol { list-style: none; margin: 56px 0 0; padding: 0; display: grid; gap: 72px 48px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); }
+.shots { display: grid; grid-template-columns: 3.45fr 1fr; gap: 12px; align-items: end; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 4px; }
+h2 { font-size: 2rem; margin-top: 18px; }
+li p { margin: 6px 0 0; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 8px; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+a { color: inherit; text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid #060b28; outline-offset: 4px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Midnight designs</h1>
+<p>Working shops you can click through. Same packs, prices and facts in each, so only the design changes. The small picture is the phone version.</p>
+<p>These are drafts, so nothing can be bought yet. The ₹49 delivery fee is a stand-in until the real one is decided.</p>
+<ol id="list"></ol>
+</main>
+<script>
+fetch('designs.json').then((r) => r.json()).then((designs) => {
+  document.getElementById('list').innerHTML = designs.map((d, i) => `
+    <li>
+      <a class="shots" href="${d.id}/index.html" aria-label="Open design ${i + 1}, ${d.name}">
+        <img src="previews/${d.id}-1440.webp" width="1440" height="900" alt="">
+        <img src="previews/${d.id}-390.webp" width="390" height="844" alt="">
+      </a>
+      <h2>${i + 1}. ${d.name}</h2>
+      <p>${d.line}</p>
+      <p class="links"><a href="${d.id}/index.html">Home page</a><a href="${d.id}/product.html">Product page</a></p>
+    </li>`).join('');
+});
+</script>
+</body>
+</html>

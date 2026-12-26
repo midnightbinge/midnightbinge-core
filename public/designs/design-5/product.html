@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thai Sweet Heat roasted makhana | Midnight</title>
+  <meta name="description" content="Midnight roasted makhana: sizes, price, ingredients, allergens, nutrition and delivery.">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="../kit/fonts/elsie.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../kit/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/product.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- section: header -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Midnight, home">
+      <img src="../kit/logos/midnight-lavender.svg" alt="" width="300" height="90">
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul role="list">
+        <li><a href="index.html#flavours">Flavours</a></li>
+        <li class="wide"><a href="#details">What’s in it</a></li>
+        <li class="wide"><a href="#getting">Delivery</a></li>
+      </ul>
+    </nav>
+    <button class="bag-btn" type="button" data-open-bag aria-haspopup="dialog">
+      <span>Bowl</span><span class="bag-count" data-zero><span data-bag-count>0</span><span class="sr-only"> packs</span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- section: buy -->
+  <section class="buy" id="buy" aria-labelledby="p-name">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html#flavours"><span aria-hidden="true">←</span> All six flavours</a></p>
+      <p class="not-found" id="not-found" role="status" hidden></p>
+      <div class="buy-grid">
+        <div class="gallery">
+          <figure class="stage">
+            <img id="stage-img" src="../kit/packs/thai-sweet-heat-55g-front.webp" width="702" height="1100" fetchpriority="high"
+                 alt="Thai Sweet Heat, 55 g pouch, front">
+            <figcaption id="stage-cap" class="stage-cap">Front of the 55 g pouch</figcaption>
+          </figure>
+          <div class="views" role="group" aria-label="Choose a photo">
+            <button type="button" data-view="front" aria-pressed="true">Front</button>
+            <button type="button" data-view="back" aria-pressed="false">Back</button>
+            <button type="button" data-view="window" aria-pressed="false">Window</button>
+          </div>
+        </div>
+
+        <div class="buybox">
+          <h1 id="p-name" class="h1">Thai Sweet Heat</h1>
+          <p class="p-taste" id="p-taste"></p>
+
+          <fieldset class="rows" id="size-rows">
+            <legend class="label">Size</legend>
+          </fieldset>
+
+          <div class="price-block">
+            <p class="big-price price" id="p-price">₹150</p>
+            <p class="small"><span id="p-note">MRP, inclusive of all taxes</span>. <span id="p-gram"></span></p>
+          </div>
+
+          <div class="qty-add">
+            <div class="stepper on-colour" role="group" aria-label="Quantity">
+              <button type="button" id="q-dec" aria-label="One fewer">−</button>
+              <output id="q-val" aria-live="polite">1</output>
+              <button type="button" id="q-inc" aria-label="One more">+</button>
+            </div>
+            <button type="button" class="btn add-main" id="add-btn"><span data-label>Add to bowl</span></button>
+          </div>
+
+          <div class="preview" id="preview">
+            <div class="preview-bowl" id="preview-bowl"></div>
+            <p id="preview-text"></p>
+            <button type="button" class="link-btn" data-open-bag aria-haspopup="dialog">Open your bowl</button>
+          </div>
+
+          <ul class="buy-notes" role="list" id="buy-notes"></ul>
+        </div>
+      </div>
+
+      <figure class="scene">
+        <img id="scene-img" src="../kit/windows/thai-sweet-heat.webp" width="474" height="487" loading="lazy" alt="">
+        <figcaption>
+          <p class="label" id="scene-title"></p>
+          <blockquote><p id="scene-story"></p></blockquote>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- section: what's in it -->
+  <section class="details" id="details" aria-labelledby="details-title">
+    <div class="wrap">
+      <h2 id="details-title" class="h2">What’s in it</h2>
+      <div class="details-grid">
+        <div class="d-left">
+          <div class="allergens" id="allergens">
+            <h3 class="label">Allergens</h3>
+            <p class="allergen-line" id="d-allergens"></p>
+            <p class="small" id="d-facility"></p>
+          </div>
+          <h3 class="d-h">Ingredients</h3>
+          <p id="d-ingredients"></p>
+          <h3 class="d-h">Storage</h3>
+          <p id="d-storage"></p>
+          <h3 class="d-h">Who makes it</h3>
+          <dl class="who" id="d-who"></dl>
+        </div>
+        <div class="d-right">
+          <h3 class="d-h first">Nutrition per 100 g</h3>
+          <table class="nutri" id="d-nutrition">
+            <caption class="sr-only">Nutrition per 100 g</caption>
+            <thead><tr><th scope="col">Nutrient</th><th scope="col">Per 100 g</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- section: getting it to you -->
+  <section class="getting paper" id="getting" aria-labelledby="getting-title">
+    <div class="wrap">
+      <h2 id="getting-title" class="h2">Getting it to you</h2>
+      <dl class="print-list" id="getting-list"></dl>
+    </div>
+  </section>
+
+  <!-- section: other flavours -->
+  <section class="others night" aria-labelledby="others-title">
+    <div class="wrap">
+      <h2 id="others-title" class="h2">Five more flavours</h2>
+      <ul class="other-list" id="other-list" role="list"></ul>
+    </div>
+  </section>
+
+</main>
+
+<!-- section: footer -->
+<footer class="site-footer night">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="../kit/logos/midnight-lavender.svg" alt="Midnight" width="300" height="90" loading="lazy">
+        <p data-tagline>Better That Feels Good</p>
+      </div>
+      <dl class="foot-facts" id="foot-facts"></dl>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="index.html#flavours">All flavours</a>
+      <a href="index.html#makhana">What makhana is</a>
+      <a href="index.html#sizes">Sizes</a>
+      <a href="index.html#story">Our story</a>
+      <a href="#getting">Delivery and returns</a>
+    </nav>
+    <p class="foot-bottom">Made in India. Roasted makhana in six flavours.</p>
+  </div>
+</footer>
+
+<!-- section: bowl (cart) -->
+<dialog id="bag" class="bag" aria-labelledby="bag-title">
+  <div class="bag-head">
+    <h2 id="bag-title" class="h3" tabindex="-1">Your bowl</h2>
+    <button class="bag-close" type="button">Close</button>
+  </div>
+  <div class="bv" data-bowl-view data-focus-home="bag-title"></div>
+</dialog>
+<button id="bowl-dock" class="bowl-dock" type="button" data-open-bag aria-haspopup="dialog" hidden></button>
+
+<script src="../kit/data.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/product.js"></script>
+</body>
+</html>

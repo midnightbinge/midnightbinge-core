@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thai Sweet Heat makhana | Midnight</title>
+  <meta name="description" content="Front and back of the pack, ingredients, allergens and nutrition per 100 g, price and delivery. Midnight roasted makhana.">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="../kit/fonts/elsie.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../kit/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/basket.css">
+  <link rel="stylesheet" href="css/parts.css">
+  <link rel="stylesheet" href="css/product.css">
+</head>
+<body class="page-product">
+  <a class="skip" href="#main">Skip to the pack</a>
+
+  <!-- SECTION: header -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Midnight, home">
+        <img src="../kit/logos/midnight-navy.svg" width="1080" height="323" alt="Midnight">
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html#flavours">Flavours</a>
+        <a href="index.html#backs">Compare the backs</a>
+        <a href="index.html#story">Our story</a>
+      </nav>
+      <button type="button" class="basket-btn" data-open-basket aria-label="Basket, 0 packs">
+        Basket <span class="basket-btn__count" data-basket-count>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- SECTION: the pack and the buy box -->
+    <section class="pdp" id="pack-top" aria-labelledby="pdp-title">
+      <div class="wrap pdp__grid">
+
+        <p class="pdp__crumb"><a href="index.html#flavours">All six flavours</a></p>
+
+        <div class="stage pdp__stage" id="stage" data-face="front">
+          <div class="stage__sky">
+            <p class="note stage__tag" id="stage-tag">Front: how it feels.</p>
+            <img class="stage__breeze" src="../kit/art/breeze-lavender.svg" width="104" height="22" alt="">
+            <div class="pack" id="pack">
+              <img class="pack__face pack__face--front" id="img-front" src="../kit/packs/thai-sweet-heat-55g-front.webp" width="702" height="1100" alt="Thai Sweet Heat 55 g pouch, front" fetchpriority="high">
+              <img class="pack__face pack__face--back" id="img-back" src="../kit/packs/thai-sweet-heat-55g-back.webp" width="1084" height="1700" alt="Thai Sweet Heat 55 g pouch, back" aria-hidden="true" decoding="async">
+            </div>
+            <button type="button" class="flip" id="flip" aria-pressed="false">Turn it over</button>
+          </div>
+          <div class="stage__ground on-dark pdp__ground">
+            <p class="stage__caption small" id="stage-caption" hidden></p>
+            <button type="button" class="pdp__zoom" id="zoom">Read the back at full size</button>
+          </div>
+        </div>
+
+        <form class="buy pdp__buy" id="buy" aria-label="Choose a size and add to the basket">
+          <h1 id="pdp-title">Thai Sweet Heat</h1>
+          <p class="pdp__taste" id="taste"></p>
+
+          <fieldset class="sizes">
+            <legend class="buy__label">Size</legend>
+            <div class="sizes__grid" id="sizes"></div>
+          </fieldset>
+
+          <div class="priceblock">
+            <p class="price price-num" id="price">₹150</p>
+            <p class="small priceblock__meta"><span id="pergram"></span><br>MRP, inclusive of all taxes</p>
+          </div>
+
+          <p class="allergen" id="allergen"></p>
+
+          <div class="pdp__add">
+            <div class="qty" role="group" aria-label="Quantity">
+              <button type="button" id="qty-dec" aria-label="One fewer">&minus;</button>
+              <span class="qty__n" id="qty-n" aria-live="polite">1</span>
+              <button type="button" id="qty-inc" aria-label="One more">+</button>
+            </div>
+            <button type="submit" class="btn btn--fl buy__add" id="add">Add to basket</button>
+          </div>
+          <p class="small buy__offer">10% off at launch, taken off in the basket.</p>
+          <p class="pdp__ship" id="ship"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECTION: the scene in the window, and its story -->
+    <section class="scene section" aria-labelledby="scene-title">
+      <div class="wrap scene__grid">
+        <figure class="scene__art">
+          <img id="scene-img" src="../kit/windows/thai-sweet-heat.webp" width="474" height="487" alt="" loading="lazy" decoding="async">
+        </figure>
+        <div class="scene__text">
+          <p class="note" id="scene-line"></p>
+          <h2 id="scene-title" class="sr-only">The scene on the pack</h2>
+          <p class="scene__story elsie" id="scene-story"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: the back panel, laid out the way the label is -->
+    <section class="back section on-dark" id="back" aria-labelledby="back-title">
+      <div class="wrap">
+        <div class="back__head">
+          <h2 id="back-title">The back of the pack</h2>
+          <p class="note">the facts, in plain words</p>
+        </div>
+        <div class="back__grid">
+          <section class="nutrition" aria-labelledby="nut-title">
+            <h3 id="nut-title">Nutrition per 100 g</h3>
+            <dl id="nut-list"></dl>
+          </section>
+          <div class="back__text">
+            <div class="back__block back__block--allergen">
+              <h3>Allergens</h3>
+              <p class="back__big" id="b-allergens"></p>
+              <p id="b-facility"></p>
+            </div>
+            <div class="back__block">
+              <h3>Ingredients</h3>
+              <p id="b-ingredients"></p>
+            </div>
+            <div class="back__block">
+              <h3>Storage</h3>
+              <p id="b-storage"></p>
+            </div>
+            <div class="back__block">
+              <h3>Country of origin</h3>
+              <p class="back__big" id="b-origin"></p>
+            </div>
+          </div>
+        </div>
+        <div class="back__makers" id="b-makers"></div>
+      </div>
+    </section>
+
+    <!-- SECTION: delivery, returns, payment -->
+    <section class="route section" id="delivery" aria-labelledby="route-title">
+      <div class="wrap">
+        <h2 id="route-title">From Hathras to your door.</h2>
+        <ol class="route__stops" id="route-stops"></ol>
+        <div class="facts route__facts" id="route-facts"></div>
+      </div>
+    </section>
+
+    <!-- SECTION: the other five -->
+    <section class="more section" aria-labelledby="more-title">
+      <div class="wrap">
+        <h2 id="more-title">Five more to turn over.</h2>
+        <ul class="more__row" id="more-row"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <div class="buybar" id="buybar" hidden>
+    <p class="buybar__what"><span id="buybar-name"></span><br><span class="small" id="buybar-size"></span></p>
+    <button type="button" class="btn" id="buybar-add">Add to basket</button>
+  </div>
+
+  <!-- The real back photo, full size, for reading the label -->
+  <dialog class="label" id="label" aria-labelledby="label-title">
+    <div class="label__bar">
+      <p id="label-title" class="label__title">Back of the pack, full size</p>
+      <button type="button" class="label__close" id="label-close">Close<span class="sr-only"> full size photo</span></button>
+    </div>
+    <div class="label__scroll"><img id="label-img" src="" width="1084" height="1700" alt=""></div>
+  </dialog>
+
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <script src="../kit/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>

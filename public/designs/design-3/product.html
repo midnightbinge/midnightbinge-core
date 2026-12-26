@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midnight makhana, the notes</title>
+<meta name="description" content="Ingredients, allergens, nutrition per 100 g, storage, delivery, returns, maker and seller for Midnight roasted makhana.">
+<link rel="icon" href="../kit/art/window-navy.svg" type="image/svg+xml">
+<link rel="preload" href="../kit/fonts/elsie.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/cart.css">
+<link rel="stylesheet" href="css/product.css">
+<script src="../kit/data.js"></script>
+<script src="js/common.js" defer></script>
+<script src="js/cart.js" defer></script>
+<script src="js/product.js" defer></script>
+</head>
+<body data-page="product">
+<a class="skip" href="#main">Skip to the notes</a>
+
+<!-- SECTION: header -->
+<header class="site-header">
+  <div class="site-header__bar">
+    <a class="brand" href="index.html" aria-label="Midnight, home"><img src="../kit/logos/midnight-navy.svg" width="1080" height="323" alt="Midnight"></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#contents">Contents</a>
+      <a class="nav-extra" href="product.html" aria-current="page">The notes</a>
+    </nav>
+    <button type="button" class="cart-btn" data-cart-open aria-haspopup="dialog" aria-label="Open cart, 0 packs">Cart <span class="cart-btn__count" data-cart-count>0</span></button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- SECTION: product (rendered from data.js) -->
+  <article class="pdp" id="pdp">
+    <noscript><p class="noscript">The notes need JavaScript. Turn it on and this page fills in.</p></noscript>
+  </article>
+
+  <!-- SECTION: other windows -->
+  <section class="otherwin" aria-labelledby="other-title">
+    <div class="wrap">
+      <h2 id="other-title">Turn to another window</h2>
+      <ul class="otherwin__list" id="other-list"></ul>
+    </div>
+  </section>
+</main>
+
+<!-- SECTION: footer -->
+<footer class="site-footer on-dark">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <img src="../kit/logos/midnight-lavender.svg" width="1080" height="323" alt="Midnight">
+      <p class="footer__sign" data-tagline></p>
+    </div>
+    <div class="footer__facts">
+      <section>
+        <h2>Sold by</h2>
+        <address><span data-co="seller"></span><br><span data-co="address"></span><br>FSSAI <span data-co="fssai"></span></address>
+      </section>
+      <section>
+        <h2>Write or call</h2>
+        <p><a data-co="email" href="#"></a></p>
+        <p><a data-co="phone" href="#"></a></p>
+        <p><a data-co="instagram" href="#" rel="noopener"></a></p>
+      </section>
+      <section class="footer__links">
+        <h2>Turn to</h2>
+        <ul>
+          <li><a href="index.html#contents">Contents</a></li>
+          <li><a href="index.html#order">Before you order</a></li>
+          <li><a href="#main">Top of the notes</a></li>
+        </ul>
+      </section>
+    </div>
+    <p class="footer__fine">Made by <span data-co="maker"></span>, FSSAI <span data-co="maker_fssai"></span>. Country of origin: <span data-co="country_of_origin"></span>.</p>
+  </div>
+</footer>
+
+<!-- SECTION: plate viewer -->
+<dialog id="zoom" class="zoom" aria-labelledby="zoom-title">
+  <div class="zoom__bar"><p id="zoom-title">Pack</p><button type="button" class="btn btn--small" data-zoom-close>Close</button></div>
+  <img id="zoom-img" src="" width="1084" height="1700" alt="">
+</dialog>
+
+<!-- SECTION: cart drawer -->
+<dialog id="cart" class="cart" aria-labelledby="cart-title">
+  <div class="cart__panel">
+    <div class="cart__head">
+      <h2 id="cart-title">Your cart</h2>
+      <button type="button" class="cart__close" data-cart-close>Close</button>
+    </div>
+    <div class="cart__body" id="cart-body"></div>
+    <div class="cart__foot" id="cart-foot" hidden></div>
+  </div>
+</dialog>
+<div class="sr-only" id="live" role="status" aria-live="polite"></div>
+</body>
+</html>

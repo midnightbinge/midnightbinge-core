@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Midnight roasted makhana: six flavours, one bowl</title>
+  <meta name="description" content="Roasted makhana (popped lotus seeds) in six flavours, from ₹30. Ships from Delhi within 24 hours.">
+  <link rel="preload" href="../kit/fonts/elsie.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../kit/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- section: header -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Midnight, home">
+      <img src="../kit/logos/midnight-lavender.svg" alt="" width="300" height="90">
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul role="list">
+        <li><a href="#flavours">Flavours</a></li>
+        <li class="wide"><a href="#sizes">Sizes</a></li>
+        <li class="wide"><a href="#story">Our story</a></li>
+        <li class="wide"><a href="#small-print">Delivery</a></li>
+      </ul>
+    </nav>
+    <button class="bag-btn" type="button" data-open-bag aria-haspopup="dialog">
+      <span>Bowl</span><span class="bag-count" data-zero><span data-bag-count>0</span><span class="sr-only"> packs</span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- section: hero -->
+  <section class="hero night" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title" class="h1">Everyone has a Midnight.</h1>
+        <p class="lead">Midnight is roasted makhana: popped lotus seeds, roasted with olive oil and seasoned six ways. Pick a few flavours and pour them into one bowl.</p>
+        <p class="hero-cta"><a class="btn btn-solid-lav" href="#flavours">Choose your flavours</a></p>
+        <ul class="hero-facts" role="list">
+          <li>From <span class="price">₹30</span> a pouch</li>
+          <li>Ships from Delhi within 24 hours</li>
+          <li>10% off at launch, taken off in your bowl</li>
+        </ul>
+      </div>
+      <figure class="hero-photo">
+        <img src="../kit/photos/three-pouches.webp" width="1800" height="1124" fetchpriority="high"
+             alt="Three Midnight makhana pouches, Thai Sweet Heat, Tandoori Barbeque and Jalapeño Mint, standing on a lavender table">
+      </figure>
+    </div>
+  </section>
+
+  <!-- section: shop (flavour cards + the bowl) -->
+  <section id="flavours" class="shop night" aria-labelledby="shop-title">
+    <div class="wrap">
+      <div class="shop-head">
+        <h2 id="shop-title" class="h2">Six flavours, one bowl.</h2>
+        <p>Add any mix. Your bowl fills as you go, and it’s full at <span class="price">₹500</span>, when delivery is free.</p>
+      </div>
+      <div class="shop-grid">
+        <ul id="flavour-list" class="cards" role="list" aria-label="Flavours"></ul>
+        <aside class="bowl-panel" aria-labelledby="panel-title">
+          <h2 id="panel-title" class="h3" tabindex="-1">Your bowl</h2>
+          <p class="small panel-sub">Everything you’ve picked so far.</p>
+          <div class="bv" data-bowl-view data-focus-home="panel-title"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- section: what makhana is -->
+  <section id="makhana" class="makhana paper" aria-labelledby="makhana-title">
+    <div class="wrap makhana-grid">
+      <div class="makhana-copy">
+        <h2 id="makhana-title" class="h2">If you’ve never had makhana</h2>
+        <p class="lead">Makhana are popped lotus seeds: round, light and crisp, with a gentle crunch.</p>
+        <p>Foxnut, the other name for makhana, is the first ingredient on every Midnight pack. We roast it with olive oil and season it six ways, from cool mint to smoky barbeque.</p>
+      </div>
+      <figure class="makhana-raw">
+        <div class="crop"><img src="../kit/packs/raw-makhana-front.webp" width="788" height="1100" loading="lazy" alt="Plain white makhana kernels seen through a clear pack window"></div>
+        <figcaption>Plain makhana, before roasting and seasoning.</figcaption>
+      </figure>
+      <figure class="makhana-hand">
+        <img src="../kit/photos/pouch-on-palm.webp" width="1198" height="1651" loading="lazy" alt="A Midnight Tandoori Barbeque pouch resting on an open palm">
+        <figcaption>A 55 g pouch in hand.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- section: sizes -->
+  <section id="sizes" class="sizes paper" aria-labelledby="sizes-title">
+    <div class="wrap">
+      <span class="dashes" aria-hidden="true"></span>
+      <div class="sizes-head">
+        <h2 id="sizes-title" class="h2">Three sizes, every flavour</h2>
+        <p>Per gram, the 12 g pouch costs least, then the jar, then the 55 g pouch. Prices are MRP, inclusive of all taxes.</p>
+      </div>
+      <ol class="size-list" role="list" id="size-list"></ol>
+      <div class="one-each">
+        <div>
+          <p class="label">New to makhana?</p>
+          <p>Try all six flavours in small pouches, then come back for your favourite in a 55 g pouch or a jar.</p>
+        </div>
+        <button type="button" class="btn btn-solid-ink" id="one-each-btn"><span data-label>Fill your bowl with one of each</span><span class="price" id="one-each-price">₹180</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- section: story -->
+  <section id="story" class="story night" aria-labelledby="story-title">
+    <div class="wrap">
+      <h2 id="story-title" class="h2 story-title" data-story="0"></h2>
+      <div class="story-lives">
+        <div class="life"><p class="label">Akshit</p><p data-story="1"></p></div>
+        <div class="life"><p class="label">Vansh</p><p data-story="2"></p></div>
+      </div>
+      <p class="hand story-hour" data-story="3"></p>
+      <figure class="story-bowl">
+        <img id="story-window" src="../kit/windows/cheddar-cheezy-comfort.webp" width="474" height="487" loading="lazy"
+             alt="Window scene: a family on the sofa in front of the TV, sharing one bowl">
+        <figcaption>
+          <blockquote><p id="story-quote"></p></blockquote>
+          <p class="small">From the window on our Cheddar Cheezy Comfort pack. That shared bowl is the one in this shop.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- section: small print -->
+  <section id="small-print" class="small-print paper" aria-labelledby="print-title">
+    <div class="wrap">
+      <h2 id="print-title" class="h2">The small print, in normal-sized print</h2>
+      <dl class="print-list" id="print-list"></dl>
+    </div>
+  </section>
+
+</main>
+
+<!-- section: footer -->
+<footer class="site-footer night">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="../kit/logos/midnight-lavender.svg" alt="Midnight" width="300" height="90" loading="lazy">
+        <p data-tagline>Better That Feels Good</p>
+      </div>
+      <dl class="foot-facts" id="foot-facts"></dl>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#flavours">Flavours</a>
+      <a href="#makhana">What makhana is</a>
+      <a href="#sizes">Sizes</a>
+      <a href="#story">Our story</a>
+      <a href="#small-print">Delivery and returns</a>
+    </nav>
+    <p class="foot-bottom">Made in India. Roasted makhana in six flavours.</p>
+  </div>
+</footer>
+
+<!-- section: bowl (cart) -->
+<dialog id="bag" class="bag" aria-labelledby="bag-title">
+  <div class="bag-head">
+    <h2 id="bag-title" class="h3" tabindex="-1">Your bowl</h2>
+    <button class="bag-close" type="button">Close</button>
+  </div>
+  <div class="bv" data-bowl-view data-focus-home="bag-title"></div>
+</dialog>
+<button id="bowl-dock" class="bowl-dock" type="button" data-open-bag aria-haspopup="dialog" hidden></button>
+
+<script src="../kit/data.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

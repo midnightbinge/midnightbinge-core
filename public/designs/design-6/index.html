@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Midnight makhana: roasted in olive oil, six flavours</title>
+  <meta name="description" content="Roasted makhana in six flavours, from ₹30. The front of the pack tells you how it feels. The back tells you what is in it. Turn any pack over before you buy.">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="../kit/fonts/elsie.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../kit/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/basket.css">
+  <link rel="stylesheet" href="css/parts.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body class="page-home">
+  <a class="skip" href="#main">Skip to the shop</a>
+
+  <!-- SECTION: header -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Midnight, home">
+        <img src="../kit/logos/midnight-navy.svg" width="1080" height="323" alt="Midnight">
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#flavours">Flavours</a>
+        <a href="#backs">Compare the backs</a>
+        <a href="#story">Our story</a>
+      </nav>
+      <button type="button" class="basket-btn" data-open-basket aria-label="Basket, 0 packs">
+        Basket <span class="basket-btn__count" data-basket-count>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- SECTION: hero. The front of the pack, with a stage, a rail of six, and the buy column -->
+    <section class="hero" id="flavours" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+
+        <div class="hero__intro">
+          <h1 id="hero-title">Roasted makhana for the late hours.</h1>
+          <p class="lede">Makhana is the popped seed of the lotus. We roast it in olive oil and season it six ways, from ₹30.</p>
+        </div>
+
+        <div class="rail" id="rail" role="group" aria-label="Choose a flavour"></div>
+
+        <div class="stage" id="stage" data-face="front">
+          <div class="stage__sky">
+            <p class="note stage__tag" id="stage-tag">Front: how it feels.</p>
+            <img class="stage__breeze" src="../kit/art/breeze-lavender.svg" width="104" height="22" alt="">
+            <div class="pack" id="pack">
+              <img class="pack__face pack__face--front" id="img-front" src="../kit/packs/thai-sweet-heat-55g-front.webp" width="702" height="1100" alt="Thai Sweet Heat 55 g pouch, front" fetchpriority="high">
+              <img class="pack__face pack__face--back" id="img-back" src="../kit/packs/thai-sweet-heat-55g-back.webp" width="1084" height="1700" alt="Thai Sweet Heat 55 g pouch, back" aria-hidden="true" loading="lazy" decoding="async">
+            </div>
+            <button type="button" class="flip" id="flip" aria-pressed="false">Turn it over</button>
+          </div>
+          <div class="stage__ground on-dark">
+            <p class="stage__caption small" id="stage-caption" hidden></p>
+            <h2 class="stage__name" id="stage-name">Thai Sweet Heat</h2>
+            <p class="stage__taste" id="stage-taste">A sweet start, a spicy finish.</p>
+            <p class="stage__story small" id="stage-story"></p>
+            <a class="stage__more" id="stage-more" href="product.html?flavour=thai-sweet-heat">Read the whole back</a>
+          </div>
+        </div>
+
+        <form class="buy" id="buy" aria-label="Choose a size and add to the basket">
+          <fieldset class="sizes">
+            <legend class="buy__label">Size</legend>
+            <div class="sizes__grid" id="sizes"></div>
+          </fieldset>
+          <div class="priceblock">
+            <p class="price price-num" id="price">₹150</p>
+            <p class="small priceblock__meta"><span id="pergram">₹2.73 per gram</span><br>MRP, inclusive of all taxes</p>
+          </div>
+          <p class="allergen" id="allergen"></p>
+          <button type="submit" class="btn btn--fl buy__add" id="add">Add to basket</button>
+          <p class="small buy__offer">10% off at launch, taken off in the basket.</p>
+        </form>
+
+      </div>
+    </section>
+
+    <!-- SECTION: try one of each -->
+    <section class="try section" id="try" aria-labelledby="try-title">
+      <div class="wrap try__grid">
+        <div class="try__text">
+          <h2 id="try-title">Can’t choose? Take one of each.</h2>
+          <p class="lede" id="try-copy"></p>
+          <button type="button" class="btn" id="try-add">Add one of each</button>
+          <p class="small">The launch offer comes off in the basket.</p>
+        </div>
+        <ul class="try__row" id="try-row"></ul>
+      </div>
+    </section>
+
+    <!-- SECTION: all six backs side by side. The back of the page, in navy -->
+    <section class="backs section on-dark" id="backs" aria-labelledby="backs-title">
+      <div class="wrap">
+        <div class="backs__head">
+          <h2 id="backs-title">Turn them all over.</h2>
+          <p class="lede">The front tells you how it feels. The back tells you the rest. Here are all six backs, per 100 g.</p>
+          <p class="note backs__note">swipe sideways, there are six</p>
+        </div>
+        <div class="tablewrap" role="region" aria-label="Taste, allergens and nutrition per 100 g for all six flavours" tabindex="0">
+          <table class="compare" id="compare"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: route and facts -->
+    <section class="route section" id="delivery" aria-labelledby="route-title">
+      <div class="wrap">
+        <h2 id="route-title">From Hathras to your door.</h2>
+        <ol class="route__stops" id="route-stops"></ol>
+        <div class="facts route__facts" id="route-facts"></div>
+      </div>
+    </section>
+
+    <!-- SECTION: our story, as the founders told it -->
+    <section class="story section on-dark" id="story" aria-labelledby="story-title">
+      <div class="wrap story__grid">
+        <figure class="story__pack">
+          <img src="../kit/packs/raw-makhana-front.webp" width="788" height="1100" alt="Midnight raw makhana pack. A line drawing of a mother and child sits above the seeds." loading="lazy" decoding="async">
+          <figcaption class="small">Our raw makhana, the seed itself. Not in the shop yet.</figcaption>
+        </figure>
+        <div class="story__text" id="story-text"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SECTION: footer, the back panel (filled by ui.js from the data) -->
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <!-- SECTION: phone buy bar. Shows the current choice while the buy column is below the fold -->
+  <div class="buybar" id="buybar" hidden>
+    <p class="buybar__what"><span id="buybar-name">Thai Sweet Heat</span><br><span class="small" id="buybar-size">55 g pouch, ₹150</span></p>
+    <button type="button" class="btn btn--fl" id="buybar-add">Add to basket</button>
+  </div>
+
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <script src="../kit/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

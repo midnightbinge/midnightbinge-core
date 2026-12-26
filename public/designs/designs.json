@@ -1,0 +1,32 @@
+[
+ {
+  "id": "design-1",
+  "name": "The house is the shop",
+  "line": "Pick a flavour by picking its window. The lights come on as you fill your cart."
+ },
+ {
+  "id": "design-2",
+  "name": "The only shop open",
+  "line": "A small shop after midnight, with shelves, price cards and a paper bill."
+ },
+ {
+  "id": "design-3",
+  "name": "A picture book for grown-ups",
+  "line": "One flavour to a spread, each with the story from its pack."
+ },
+ {
+  "id": "design-4",
+  "name": "Go on, tell us",
+  "line": "Finish one sentence about what you feel like and what you can’t eat, and the shop hands you the pack."
+ },
+ {
+  "id": "design-5",
+  "name": "One bowl",
+  "line": "Your cart is a bowl. It fills with the colours you pick, and it’s full when delivery is free."
+ },
+ {
+  "id": "design-6",
+  "name": "Turn it over",
+  "line": "The front says how it feels, the back says what’s in it. Flip any pack, or compare all six backs."
+ }
+]
