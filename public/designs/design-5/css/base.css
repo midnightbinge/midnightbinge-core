@@ -1,0 +1,273 @@
+/* Midnight, design 5: "Turn it over".
+   Shared foundation: fonts, tokens, type, buttons, header, footer, bag. */
+
+@font-face { font-family: "Elsie"; src: url("../../kit/fonts/elsie.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Borel"; src: url("../../kit/fonts/borel.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("../../kit/fonts/poppins-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("../../kit/fonts/poppins-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("../../kit/fonts/poppins-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  /* Brand palette. Depths = the night side (feeling), Lavender = the paper side (facts). */
+  --lav: #d6d2ff;
+  --depths: #060b28;
+  --teal: #045866;
+  --mauve: #ffd7f9; /* the one accent: handwritten notes and the bag count */
+
+  --gutter: clamp(16px, 4.2vw, 48px);
+  --max: 1240px;
+  --header-h: 60px;
+  --r-s: 8px;
+  --r-m: 14px;
+  --r-l: 22px;
+
+  --sans: "Poppins", system-ui, sans-serif;
+  --display: "Elsie", Georgia, serif;
+  --hand: "Borel", cursive;
+
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ---------- reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 12px); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  font: 400 1rem/1.6 var(--sans);
+  color: var(--depths);
+  background: var(--lav);
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+button, input, select { font: inherit; color: inherit; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* R-39: one pointer rule for every enabled control */
+a[href], button:not(:disabled), summary, label[for], [role="button"], input[type="radio"], input[type="checkbox"] { cursor: pointer; }
+button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
+
+/* Focus: a thick ring in a colour each surface sets for itself (3:1 or better against it). */
+:focus-visible { outline: 3px solid var(--focus, var(--depths)); outline-offset: 3px; border-radius: 4px; }
+
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip {
+  position: absolute; left: 12px; top: -100px; z-index: 100;
+  background: var(--mauve); color: var(--depths); padding: 12px 16px; border-radius: var(--r-s); font-weight: 600;
+}
+.skip:focus { top: 12px; }
+
+.wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+
+/* ---------- surfaces ---------- */
+.night { background: var(--depths); color: var(--lav); --focus: var(--mauve); }
+.paper { background: var(--lav); color: var(--depths); --focus: var(--depths); }
+
+/* ---------- type ---------- */
+.h1, .h2, .h3 { font-family: var(--display); font-weight: 400; letter-spacing: 0; }
+.h1 { font-size: clamp(2.6rem, 1.7rem + 4.2vw, 4.9rem); line-height: 1.04; }
+.h2 { font-size: clamp(2.05rem, 1.45rem + 2.6vw, 3.3rem); line-height: 1.08; }
+.h3 { font-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.15rem); line-height: 1.12; }
+.lead { font-size: clamp(1.05rem, 1rem + .35vw, 1.25rem); line-height: 1.55; }
+.small { font-size: .875rem; line-height: 1.55; }
+.label { font-size: .875rem; font-weight: 600; line-height: 1.3; }
+.hand { font-family: var(--hand); font-weight: 400; line-height: 1.5; }
+.price { font-family: var(--sans); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 48px; padding: .7em 1.4em;
+  border: 2px solid transparent; border-radius: 12px;
+  font-weight: 600; font-size: 1rem; line-height: 1.2; text-decoration: none; text-align: center;
+  transition: transform .15s var(--ease), background-color .15s, color .15s, box-shadow .15s;
+}
+.btn:hover { text-decoration: none; transform: translateY(-1px); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled, .btn[aria-disabled="true"] { transform: none; }
+.btn-solid-lav { background: var(--lav); color: var(--depths); }
+.btn-solid-lav:hover { background: #fff; }
+.btn-solid-ink { background: var(--depths); color: var(--lav); }
+.btn-solid-ink:hover { background: #1b2257; }
+.btn-line { background: transparent; border-color: currentColor; }
+.btn-line:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+
+/* ---------- the brand's crisp dashed line, used as the edge where night meets paper ---------- */
+.dashes {
+  display: block; height: 8px; border: 0; margin: 0;
+  background: url("../../kit/art/crisp-lines-navy.svg") repeat-x center / auto 8px;
+}
+.night .dashes, .dashes.on-dark { background-image: url("../../kit/art/crisp-lines-lavender.svg"); }
+
+/* ---------- header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--depths); color: var(--lav); --focus: var(--mauve);
+  border-bottom: 1px solid rgba(214, 210, 255, .14);
+}
+.site-header .wrap { display: flex; align-items: center; gap: 12px; min-height: var(--header-h); }
+.logo { display: inline-flex; padding: 10px 6px 10px 0; margin-right: auto; }
+.logo img { width: 108px; height: auto; margin-left: -8px; } /* the logo file has blank space on its left */
+.site-nav ul { display: flex; gap: 4px; align-items: center; }
+.site-nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+  text-decoration: none; font-weight: 500; font-size: .95rem; border-radius: var(--r-s);
+}
+.site-nav a:hover { background: rgba(214, 210, 255, .1); }
+.site-nav .wide { display: none; }
+@media (min-width: 900px) { .site-nav .wide { display: list-item; } }
+.bag-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px 0 14px;
+  background: transparent; border: 2px solid rgba(214, 210, 255, .5); border-radius: 12px; color: var(--lav);
+  font-weight: 600;
+}
+.bag-btn:hover { border-color: var(--lav); background: rgba(214, 210, 255, .08); }
+.bag-count {
+  min-width: 28px; height: 28px; padding: 0 7px; border-radius: 8px;
+  display: inline-grid; place-items: center;
+  background: var(--mauve); color: var(--depths); font-size: .85rem; font-variant-numeric: tabular-nums;
+}
+.bag-count[data-zero] { background: rgba(214, 210, 255, .16); color: var(--lav); }
+@media (prefers-reduced-motion: no-preference) {
+  .bag-count.bump { animation: bump .35s var(--ease); }
+  @keyframes bump { 40% { transform: scale(1.25); } }
+}
+
+/* ---------- footer ---------- */
+.site-footer { padding-block: clamp(48px, 7vw, 88px) 32px; }
+.foot-top { display: grid; gap: 32px; }
+.foot-brand img { width: 150px; height: auto; margin: 0 0 14px -11px; }
+.foot-brand p { max-width: 30ch; }
+.foot-facts { display: grid; gap: 20px 40px; font-size: .925rem; }
+.foot-facts dt { font-weight: 600; color: var(--mauve); }
+.foot-facts dd a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 40px; }
+.foot-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; margin-left: -10px; font-weight: 500; }
+.foot-bottom { margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(214, 210, 255, .2); font-size: .85rem; }
+@media (min-width: 760px) {
+  .foot-top { grid-template-columns: 1fr 2fr; }
+  .foot-facts { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- bag panel ---------- */
+.bag {
+  width: min(440px, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh;
+  margin: 0 0 0 auto; padding: 0; border: 0;
+  background: var(--lav); color: var(--depths); --focus: var(--depths);
+  overscroll-behavior: contain;
+}
+.bag::backdrop { background: rgba(6, 11, 40, .62); }
+.bag[open] { display: flex; flex-direction: column; }
+@media (prefers-reduced-motion: no-preference) {
+  .bag[open] { animation: slide-in .26s var(--ease); }
+  @keyframes slide-in { from { transform: translateX(40px); opacity: .4; } }
+}
+.bag-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 16px 14px 20px; background: var(--depths); color: var(--lav); --focus: var(--mauve);
+}
+.bag-head h2 { font-size: 1.8rem; }
+.bag-close {
+  min-height: 44px; padding: 0 14px; border-radius: 10px;
+  background: transparent; border: 2px solid rgba(214, 210, 255, .5); color: var(--lav); font-weight: 600;
+}
+.bag-close:hover { border-color: var(--lav); }
+.bag .bv { flex: 1; min-height: 0; padding: 18px 20px 0; }
+.bag-note { margin: 12px 0 0; padding: 10px 12px; border-radius: var(--r-s); background: #fff; font-size: .875rem; }
+.bag-lines { list-style: none; padding: 0; margin: 0; }
+.bag-line {
+  display: grid; grid-template-columns: 64px 1fr auto; gap: 4px 14px; align-items: start;
+  padding: 16px 0; border-bottom: 1px dashed rgba(6, 11, 40, .35);
+}
+.bag-line img { width: 64px; height: 86px; object-fit: contain; grid-row: span 2; }
+.bag-line .bl-name { font-weight: 600; line-height: 1.3; }
+.bag-line .bl-meta { font-size: .875rem; }
+.bag-line .bl-total { font-weight: 600; text-align: right; }
+.bag-line .bl-controls { grid-column: 2 / -1; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+.stepper { display: inline-flex; align-items: center; border: 2px solid var(--depths); border-radius: 12px; }
+.stepper button {
+  width: 44px; height: 44px; border: 0; background: transparent; font-size: 1.25rem; font-weight: 600; line-height: 1;
+  border-radius: 10px;
+}
+.stepper button:hover { background: rgba(6, 11, 40, .08); }
+.stepper button:active { background: rgba(6, 11, 40, .16); }
+.stepper output, .stepper .qty { min-width: 2.2ch; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.link-btn {
+  min-height: 44px; padding: 0 4px; border: 0; background: transparent;
+  text-decoration: underline; text-underline-offset: .2em; font-weight: 500; color: var(--teal);
+}
+.link-btn:hover { text-decoration-thickness: 2px; }
+.sums { display: grid; grid-template-columns: 1fr auto; gap: 6px 0; font-size: .95rem; }
+.sums dd { padding-left: 12px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sums .total { font-size: 1.15rem; padding-top: 8px; border-top: 1px dashed rgba(6, 11, 40, .4); }
+.checkout { width: 100%; margin-top: 14px; }
+.checkout:disabled { background: rgba(6, 11, 40, .14); color: var(--depths); opacity: 1; }
+.checkout-note { margin-top: 8px; font-size: .85rem; text-align: center; }
+
+/* page-level error (data failed to load) */
+.load-error { padding: 24px var(--gutter); background: var(--mauve); color: var(--depths); font-weight: 500; }
+
+/* ---------- the bowl (pure CSS geometry: a half ellipse with a rim) ---------- */
+.bowl { position: relative; width: min(100%, 250px); aspect-ratio: 2.15 / 1; margin-inline: auto; color: var(--depths); }
+.bowl-basin {
+  position: absolute; left: 0; right: 0; top: 12%; bottom: 0;
+  display: flex; flex-direction: column-reverse;
+  border: 3px solid currentColor; border-top: 0;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  background: #fff; overflow: hidden;
+}
+.bowl-rim { position: absolute; left: 0; right: 0; top: 0; height: 24%; border: 3px solid currentColor; border-radius: 50%; }
+.bowl::after { content: ""; position: absolute; left: 36%; right: 36%; bottom: -7px; height: 7px; background: currentColor; border-radius: 0 0 8px 8px; }
+.band { flex: none; height: var(--h); background: var(--c); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .5); }
+@media (prefers-reduced-motion: no-preference) { .band { transition: height .3s var(--ease); } }
+.bowl.mini { width: 54px; }
+.bowl.mini .bowl-basin, .bowl.mini .bowl-rim { border-width: 2px; }
+.bowl.mini::after { bottom: -4px; height: 4px; }
+
+/* ---------- a bowl view: rendered into the dialog, the shop panel and (summary) the dock ---------- */
+.bv { display: flex; flex-direction: column; }
+.bv-top { padding-bottom: 14px; text-align: center; }
+.bv-status { margin-top: 18px; font-size: .95rem; line-height: 1.45; }
+.bv-status strong { font-weight: 600; }
+.bv-status .hand { display: block; color: var(--teal); font-size: 1.05rem; margin-top: 8px; }
+.bv .bag-lines { border-top: 2px solid var(--depths); }
+.bag .bv { overflow-y: auto; }
+.bv-sums { padding: 14px 0 18px; border-top: 2px solid var(--depths); }
+/* a long bowl scrolls under its total, so the total never leaves the screen */
+@media (min-height: 760px) {
+  .bv-sums { position: sticky; bottom: 0; background: var(--lav); }
+  .bag .bv, .bowl-panel { scroll-padding-bottom: 260px; }
+}
+.bv-empty { padding: 4px 0 18px; text-align: center; }
+.bv-empty p + p { margin-top: 10px; }
+.bv-empty .btn { width: 100%; }
+
+/* ---------- the dock: the bowl at the bottom of a phone screen ---------- */
+.bowl-dock {
+  position: fixed; z-index: 30; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 16px 12px;
+  background: var(--lav); color: var(--depths); --focus: var(--mauve);
+  border: 2px solid var(--depths); border-radius: 16px; text-align: left;
+  box-shadow: 0 10px 28px rgba(6, 11, 40, .45); /* it floats over the page, so it needs one elevation cue */
+}
+.bowl-dock[hidden] { display: none; }
+.bowl-dock .bd-text { flex: 1; line-height: 1.3; }
+.bowl-dock .bd-text b { display: block; font-weight: 600; }
+.bowl-dock .bd-text span { font-size: .85rem; }
+.bowl-dock .bd-open { font-weight: 600; padding: 8px 12px; border-radius: 10px; background: var(--depths); color: var(--lav); }
+.bowl-dock:hover .bd-open { background: #1b2257; }
+@media (prefers-reduced-motion: no-preference) {
+  .bowl-dock { animation: dock-in .3s var(--ease); }
+  @keyframes dock-in { from { transform: translateY(24px); opacity: 0; } }
+}
+body.has-dock { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+@media (min-width: 1120px) {
+  .bowl-dock { display: none !important; }
+  body.has-dock { padding-bottom: 0; }
+}

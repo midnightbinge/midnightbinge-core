@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     default: "Midnight | Better that feels good.",
     template: "%s | Midnight"
   },
-  description: "Premium makhana snacks crafted for real moments. Roasted in olive oil, seasoned with care. Honest ingredients for your quietest hours.",
+  description: "Makhana roasted in olive oil and seasoned six ways. Light, crisp, and made for the quiet part of the night.",
   metadataBase: new URL("https://midnightbinge.com"),
   openGraph: {
     type: "website",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     url: "https://midnightbinge.com",
     siteName: "Midnight Binge",
     title: "Midnight | Better that feels good.",
-    description: "Premium makhana snacks crafted for real moments. Roasted in olive oil, seasoned with care.",
+    description: "Makhana roasted in olive oil and seasoned six ways. Light, crisp, and made for the quiet part of the night.",
     images: [
       {
         url: "/assets/logo-tm-white.png",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Midnight | Better that feels good.",
-    description: "Premium makhana snacks crafted for real moments.",
+    description: "Makhana roasted in olive oil and seasoned six ways. Light, crisp, and made for the quiet part of the night.",
     images: ["/assets/logo-tm-white.png"],
   },
   robots: {

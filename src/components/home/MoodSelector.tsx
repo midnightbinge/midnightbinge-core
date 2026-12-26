@@ -13,7 +13,7 @@ const moods = [
     color: "bg-indigo-950",
     image: "/lifestyle/01.png",
     productImage: "/products/thai_sweet_chilli.png",
-    recommendation: { name: "Thai Sweet Chilli", desc: "For when the screen glows.", slug: "thai-sweet-chilli" }
+    recommendation: { name: "Thai Sweet Heat", desc: "For when the screen glows.", slug: "thai-sweet-heat" }
   },
   {
     id: "office-break",
@@ -21,7 +21,7 @@ const moods = [
     color: "bg-slate-900",
     image: "/lifestyle/05.png",
     productImage: "/products/himalayan_salt_and_pepper.png",
-    recommendation: { name: "Himalayan Salt and Pepper", desc: "Clean focus.", slug: "himalayan-salt-pepper" }
+    recommendation: { name: "Himalayan Salt & Pepper", desc: "Something simple between meetings.", slug: "himalayan-salt-pepper" }
   },
   {
     id: "post-workout",
@@ -29,7 +29,7 @@ const moods = [
     color: "bg-zinc-900",
     image: "/lifestyle/07.png",
     productImage: "/products/raw_makhana.png",
-    recommendation: { name: "Pure Raw Makhana", desc: "Pure fuel.", slug: "raw-makhana" }
+    recommendation: { name: "Raw Makhana", desc: "Just makhana.", slug: "raw-makhana" }
   },
   {
     id: "movie-time",
@@ -37,7 +37,7 @@ const moods = [
     color: "bg-stone-900",
     image: "/lifestyle/09.png",
     productImage: "/products/cheddar_cheese_comfort.png",
-    recommendation: { name: "Cheddar Cheese Comfort", desc: "Comfort you can hear.", slug: "cheddar-cheese-comfort" }
+    recommendation: { name: "Cheddar Cheezy Comfort", desc: "Comfort you can hear.", slug: "cheddar-cheezy-comfort" }
   }
 ];
 
@@ -51,9 +51,9 @@ export function MoodSelector() {
       
       <div className="container mx-auto px-6 mb-16 text-center relative z-10">
         <h2 className="text-4xl md:text-7xl font-display font-medium text-foreground mb-4">
-          What&apos;s your <span className="text-accent">Midnight?</span>
+          What’s your <span className="text-accent">Midnight?</span>
         </h2>
-        <p className="text-muted text-lg md:text-xl italic font-display">Find the crunch for your moment.</p>
+        <p className="text-muted text-lg md:text-xl italic font-display">Tell us what tonight looks like. We’ll suggest a pack.</p>
       </div>
 
       <div className="w-full max-w-[1920px] mx-auto grid grid-cols-1 lg:grid-cols-4 lg:h-[70vh]">
@@ -132,12 +132,12 @@ export function MoodSelector() {
                       className="absolute inset-x-0 bottom-[-1rem] lg:bottom-[-2rem] flex flex-col items-center px-4"
                     >
                       <p className="text-brand-cream text-lg lg:text-2xl font-accent mb-1 keep-white text-white">{mood.recommendation.name}</p>
-                      <p className="text-warm italic text-[10px] lg:text-sm mb-4 lg:mb-6 text-white/80">&ldquo;{mood.recommendation.desc}&rdquo;</p>
+                      <p className="text-warm italic text-[10px] lg:text-sm mb-4 lg:mb-6 text-white/80">{mood.recommendation.desc}</p>
                       <Link 
                         href={`/range/${mood.recommendation.slug}`}
                         className="px-6 py-2 bg-white text-black rounded-full text-[10px] md:text-xs uppercase tracking-widest font-bold hover:bg-accent hover:text-white transition-colors whitespace-nowrap shadow-xl"
                       >
-                        Try This Flavor
+                        See this pack
                       </Link>
                     </motion.div>
                   )}

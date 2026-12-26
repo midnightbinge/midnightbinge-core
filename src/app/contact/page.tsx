@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { COMPANY, emailForm } from "@/lib/company";
+import { InstagramIcon, LinkedinIcon } from "@/components/SocialIcons";
 
 const tabs = ["General", "Wholesale & Distribution", "Gifting", "Press & Collabs"];
 
@@ -15,7 +17,7 @@ export default function ContactPage() {
       <section className="container mx-auto px-6 max-w-4xl text-center mb-20 relative z-10">
         <h1 className="text-5xl md:text-7xl font-display text-foreground mb-8">Hello.</h1>
         <p className="text-xl md:text-2xl text-muted font-display italic leading-relaxed">
-          &ldquo;We would love to hear from you. Whether it&apos;s a question, a craving, or a partnership — this is where we meet.&rdquo;
+          A question, a craving, or an idea for something together. Tell us about it.
         </p>
       </section>
 
@@ -49,12 +51,14 @@ export default function ContactPage() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2 }}
               className="space-y-6"
+              onSubmit={(e) => emailForm(e, `Website message: ${activeTab}`)}
             >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <input 
                   type="text" 
                   placeholder="Your Name" 
                   aria-label="Your Name"
+                  name="Name"
                   required 
                   className="w-full rounded-xl px-6 py-4 outline-none focus:ring-2 focus:ring-accent/50 transition-all" 
                 />
@@ -62,6 +66,7 @@ export default function ContactPage() {
                   type="email" 
                   placeholder="Email Address" 
                   aria-label="Email Address"
+                  name="Email"
                   required 
                   className="w-full rounded-xl px-6 py-4 outline-none focus:ring-2 focus:ring-accent/50 transition-all" 
                 />
@@ -72,6 +77,7 @@ export default function ContactPage() {
                   type="text" 
                   placeholder={activeTab === "Press & Collabs" ? "Publication / Handle" : "Company Name"} 
                   aria-label={activeTab === "Press & Collabs" ? "Publication or Social Media Handle" : "Company Name"}
+                  name={activeTab === "Press & Collabs" ? "Publication or handle" : "Company"}
                   className="w-full rounded-xl px-6 py-4 outline-none focus:ring-2 focus:ring-accent/50 transition-all" 
                 />
               )}
@@ -79,31 +85,34 @@ export default function ContactPage() {
               <textarea 
                 placeholder="How can we help?" 
                 aria-label="How can we help?"
+                name="Message"
                 rows={5} 
                 required 
                 className="w-full rounded-xl px-6 py-4 outline-none focus:ring-2 focus:ring-accent/50 transition-all resize-none" 
               />
               
               <button 
-                type="button" 
+                type="submit" 
                 className="w-full bg-accent hover:bg-accent-hover text-white rounded-xl py-4 font-medium transition-colors shadow-lg hover:shadow-accent/20 active:scale-[0.99]"
               >
                 Send Message
               </button>
+              <p className="text-center text-sm text-muted">This opens your email app with the message ready to send.</p>
             </motion.form>
           </AnimatePresence>
         </div>
 
         {/* Footer Note */}
         <div className="mt-16 text-center flex flex-col items-center gap-6 border-t border-white/10 pt-16">
-          <p className="text-foreground font-display text-lg">We read everything. We reply within 24 hours.</p>
+          <p className="text-foreground font-display text-lg">We read everything.</p>
           <div className="flex flex-col gap-2">
             <a href="mailto:wecare@midnightbinge.com" className="text-muted hover:text-accent transition-colors font-medium text-lg">wecare@midnightbinge.com</a>
-            <a href="tel:+919217020447" className="text-muted hover:text-accent transition-colors font-medium text-lg">+91 9217020447</a>
+            <a href={COMPANY.phoneHref} className="text-muted hover:text-accent transition-colors font-medium text-lg">{COMPANY.phone}</a>
           </div>
+          <p className="text-muted">{COMPANY.name}<br />{COMPANY.address}</p>
           <div className="flex gap-4">
-            <a href="https://www.instagram.com/midnightbinge.in" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-surface border border-white/10 flex items-center justify-center hover:border-accent hover:text-accent transition-all">IG</a>
-            <a href="https://www.linkedin.com/company/midnight-solution/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-surface border border-white/10 flex items-center justify-center hover:border-accent hover:text-accent transition-all">LI</a>
+            <a href="https://www.instagram.com/midnightbinge.in" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-surface border border-white/10 flex items-center justify-center hover:border-accent hover:text-accent transition-all group" aria-label="Instagram"><InstagramIcon /></a>
+            <a href="https://www.linkedin.com/company/midnight-solution/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-surface border border-white/10 flex items-center justify-center hover:border-accent hover:text-accent transition-all group" aria-label="LinkedIn"><LinkedinIcon /></a>
           </div>
         </div>
 

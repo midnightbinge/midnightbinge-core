@@ -4,7 +4,6 @@ import { BestSellers } from "@/components/home/BestSellers";
 import { MoodSelector } from "@/components/home/MoodSelector";
 import { Philosophy } from "@/components/home/Philosophy";
 import { LifestyleBand } from "@/components/home/LifestyleBand";
-import { Testimonials } from "@/components/home/Testimonials";
 import { ClosingBridge } from "@/components/home/ClosingBridge";
 
 export default function Home() {
@@ -16,7 +15,6 @@ export default function Home() {
       <MoodSelector />
       <Philosophy />
       <LifestyleBand />
-      <Testimonials />
       <ClosingBridge />
     </div>
   );

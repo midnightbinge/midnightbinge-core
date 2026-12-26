@@ -7,11 +7,11 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { products } from "@/data/products";
 
-const categories = ["All", "Flavoured Makhana", "Raw Makhana", "Cripso"] as const;
+const categories = ["All", "Roasted Makhana", "Raw Makhana", "Cripso"] as const;
 type Category = typeof categories[number];
 
 const paramToCategory: Record<string, Category> = {
-  "flavoured-makhana": "Flavoured Makhana",
+  "flavoured-makhana": "Roasted Makhana",
   "raw-makhana": "Raw Makhana",
   "cripso": "Cripso"
 };
@@ -61,7 +61,7 @@ function RangeContent() {
           transition={{ delay: 0.2 }}
           className="text-lg text-muted max-w-2xl mx-auto"
         >
-          Where desire meets decision. Each pack crafted for the moment you open it.
+          Six roasted flavours, plain makhana, and Cripso. Pick the one that sounds like your night.
         </motion.p>
       </section>
 
@@ -102,12 +102,6 @@ function RangeContent() {
                 {/* Glow behind product */}
                 <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-accent/0 group-hover:bg-accent/10 rounded-full blur-[60px] transition-colors duration-500 pointer-events-none" />
 
-                {product.isGlobal && (
-                  <span className="absolute top-6 right-6 bg-accent/10 text-accent text-xs font-bold px-3 py-1 rounded-full border border-accent/20">
-                    Global Market
-                  </span>
-                )}
-
                 {/* Pack Image */}
                 <Link href={`/range/${product.slug}`} className="block relative z-10 w-full aspect-square mb-8 flex items-center justify-center">
                   <div className="relative w-full h-[80%] group-hover:scale-[1.08] transition-transform duration-500 ease-out drop-shadow-2xl">
@@ -125,12 +119,12 @@ function RangeContent() {
                   <Link href={`/range/${product.slug}`} className="hover:text-accent transition-colors">
                     <h3 className="text-3xl font-display text-foreground mb-2">{product.name}</h3>
                   </Link>
-                  <p className="text-muted italic text-sm mb-6 flex-grow">&ldquo;{product.tagline}&rdquo;</p>
+                  <p className="text-muted italic text-sm mb-6 flex-grow">{product.tagline}</p>
                   
                   <div className="flex items-center justify-between mt-auto pt-6 border-t border-muted/10">
                     <div>
                       {product.sizes.length > 0 && (
-                        <div className="flex gap-2 mb-1">
+                        <div className="flex flex-wrap gap-2 mb-1">
                           {product.sizes.map(s => (
                             <span key={s.size} className="text-xs bg-muted/10 text-muted px-2 py-0.5 rounded">{s.size}</span>
                           ))}
@@ -139,12 +133,13 @@ function RangeContent() {
                       {product.priceRange && <p className="text-foreground font-medium">{product.priceRange}</p>}
                     </div>
                     
-                    <button 
-                      onClick={(e) => { e.preventDefault(); }}
-                      className="px-5 py-2 bg-accent hover:bg-accent-hover text-white rounded-full text-sm font-medium transition-colors shadow-md active:scale-95"
+                    <Link
+                      href={`/range/${product.slug}`}
+                      aria-label={`See ${product.name}`}
+                      className="px-5 py-2 bg-accent hover:bg-accent-hover text-white rounded-full text-sm font-medium transition-colors shadow-md active:scale-95 whitespace-nowrap"
                     >
-                      I&apos;m interested
-                    </button>
+                      See the pack
+                    </Link>
                   </div>
                 </div>
               </motion.div>
@@ -157,7 +152,7 @@ function RangeContent() {
       <section className="py-32 bg-secondary/30 relative overflow-hidden border-t border-foreground/5">
         <div className="brand-pattern-bg opacity-[0.02]" />
         <div className="container mx-auto px-6 text-center relative z-10">
-          <p className="font-accent text-3xl text-foreground mb-6">&ldquo;Better that feels good.&rdquo;</p>
+          <p className="font-accent text-3xl text-foreground mb-6">Better that feels good.</p>
           <p className="text-muted max-w-md mx-auto">Until next time, snack better. Feel good.</p>
         </div>
       </section>

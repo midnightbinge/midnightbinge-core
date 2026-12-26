@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roasted makhana from Midnight</title>
+  <meta name="description" content="Midnight roasted makhana: front and back of the pack, sizes, prices, ingredients, allergens and nutrition.">
+  <meta name="theme-color" content="#060b28">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="../kit/fonts/elsie.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../kit/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/product.css">
+</head>
+<body>
+  <a class="skip" href="#buy">Skip to size and price</a>
+
+  <!-- section: header -->
+  <header class="site-header on-dark">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="../kit/logos/midnight-lavender.svg" width="300" height="90" alt="Midnight, home"></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html#shelf">Shelf</a>
+        <a class="nav-story" href="index.html#story">Our story</a>
+        <button type="button" class="btn btn-lav bill-btn" data-open-bill aria-haspopup="dialog">Bill <span class="bill-count" data-bill-count aria-hidden="true">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="pdp">
+    <!-- section: product (pack in hand + buy box) -->
+    <section class="pdp-top" aria-labelledby="pdp-name">
+      <div class="wrap">
+        <a class="back" href="index.html#shelf"><span aria-hidden="true">←</span> Back to the shelf</a>
+        <p class="pdp-note" data-note hidden></p>
+        <p class="pdp-msg" data-msg>Taking the pack off the shelf…</p>
+
+        <div class="pdp-grid" data-pdp hidden>
+          <div class="pdp-head">
+            <h1 id="pdp-name" class="display" data-name></h1>
+            <p class="taste" data-taste></p>
+          </div>
+          <div class="viewer">
+            <div class="stage">
+              <div class="flip" data-flip>
+                <div class="face face-front"><img data-front width="702" height="1100" alt="" fetchpriority="high"></div>
+                <div class="face face-back"><img data-back width="1084" height="1700" alt="" loading="lazy"></div>
+              </div>
+            </div>
+            <div class="turn" role="group" aria-label="Which side of the pack">
+              <button type="button" class="turn-btn" data-side="front" aria-pressed="true">Front</button>
+              <button type="button" class="turn-btn" data-side="back" aria-pressed="false">Back</button>
+            </div>
+            <p class="viewer-cap" data-cap aria-live="polite"></p>
+          </div>
+
+          <div class="buy" id="buy" tabindex="-1">
+            <div class="price-block">
+              <p class="price" data-price></p>
+              <p class="mrp" data-mrp></p>
+              <p class="pg" data-pg></p>
+            </div>
+
+            <fieldset class="sizes">
+              <legend>Size</legend>
+              <div class="size-cards" data-sizes></div>
+            </fieldset>
+
+            <div class="qty-row">
+              <span class="qty-label" id="qty-label">How many</span>
+              <span class="stepper" role="group" aria-labelledby="qty-label">
+                <button type="button" data-q="dec" aria-label="One less">−</button>
+                <output class="qty" data-qty aria-live="polite">1</output>
+                <button type="button" data-q="inc" aria-label="One more">+</button>
+              </span>
+            </div>
+
+            <button type="button" class="btn btn-fl btn-block add-main" data-add></button>
+            <div class="added" data-added hidden>
+              <p data-added-text></p>
+              <button type="button" class="btn btn-line" data-open-bill aria-haspopup="dialog">See the bill</button>
+            </div>
+
+            <section class="allergen" aria-labelledby="allergen-title">
+              <h2 id="allergen-title">Allergens</h2>
+              <p class="allergen-main" data-allergens></p>
+              <p data-facility></p>
+            </section>
+
+            <ul class="facts" data-facts></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- section: the label, in large type -->
+    <section class="label-big" aria-labelledby="label-title" data-only-ok hidden>
+      <div class="wrap">
+        <h2 id="label-title" class="display">The label, in large type</h2>
+        <p class="label-sub">Everything printed on the back of the pack, at a size you can actually read.</p>
+        <div class="label-grid" data-label></div>
+      </div>
+    </section>
+
+    <!-- section: printed on the back (window story) -->
+    <section class="back-story on-dark" aria-labelledby="back-title" data-only-ok hidden>
+      <div class="wrap back-grid">
+        <img class="back-win" data-win width="474" height="487" alt="" loading="lazy">
+        <div>
+          <h2 id="back-title" class="hand">printed on the back</h2>
+          <p class="back-text" data-story></p>
+          <p class="back-scene" data-scene></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- section: more on the shelf -->
+    <section class="more" aria-labelledby="more-title" data-only-ok hidden>
+      <div class="wrap">
+        <h2 id="more-title" class="display">More on the shelf</h2>
+        <ul class="mini-shelf" data-more></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- section: footer -->
+  <footer class="site-footer on-dark">
+    <div class="wrap" data-footer>
+      <p>Midnight Solutions LLP, <a href="mailto:wecare@midnightbinge.com">wecare@midnightbinge.com</a></p>
+    </div>
+  </footer>
+
+  <!-- section: sticky buy bar (phones) -->
+  <div class="buy-bar" data-buybar aria-hidden="true">
+    <div class="wrap buy-bar-in">
+      <p><span data-bar-name></span><span data-bar-price></span></p>
+      <button type="button" class="btn btn-fl" data-bar-add tabindex="-1">Add to bill</button>
+    </div>
+  </div>
+
+  <!-- section: bill sheet -->
+  <dialog id="bill-sheet" class="bill-sheet on-dark" aria-labelledby="sheet-title">
+    <div class="sheet-bar">
+      <h2 id="sheet-title">On the counter</h2>
+      <button type="button" class="btn btn-line sheet-close">Close</button>
+    </div>
+    <div class="sheet-body">
+      <div class="receipt" data-bill data-shelf-href="index.html#shelf"></div>
+    </div>
+  </dialog>
+
+  <p id="live" class="sr-only" aria-live="polite"></p>
+
+  <script src="../kit/data.js" defer></script>
+  <script src="js/shop.js" defer></script>
+  <script src="js/product.js" defer></script>
+</body>
+</html>

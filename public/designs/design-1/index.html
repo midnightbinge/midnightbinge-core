@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midnight: roasted makhana in six flavours</title>
+<meta name="description" content="Makhana are popped lotus seeds, roasted in olive oil. Six flavours, from ₹30. Ships from Delhi, all over India.">
+<meta name="theme-color" content="#d6d2ff">
+<link rel="icon" type="image/svg+xml" href="../kit/art/window-navy.svg">
+<link rel="preload" href="../kit/fonts/elsie.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../kit/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/cart.css">
+<link rel="stylesheet" href="css/home.css">
+<script src="../kit/data.js" defer></script>
+<script src="js/store.js" defer></script>
+<script src="js/ui.js" defer></script>
+<script src="js/home.js" defer></script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to the shop</a>
+
+<!-- section: header -->
+<header class="top">
+  <div class="wrap top__in">
+    <a class="top__logo" href="index.html"><img src="../kit/logos/midnight-navy.svg" width="1080" height="323" alt="Midnight, home"></a>
+    <nav class="top__nav" aria-label="Main">
+      <a href="#flavours">Flavours</a>
+      <a href="#delivery">Delivery</a>
+    </nav>
+    <button type="button" class="top__cart" data-act="open" aria-haspopup="dialog"><span>Cart</span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- section: the house -->
+<section class="street" id="house" aria-label="Pick a flavour">
+  <div class="wrap street__in">
+
+    <div class="hello">
+      <h1>Everyone has a Midnight.</h1>
+      <p>Ours comes with makhana: popped lotus seeds, roasted in olive oil. There are six flavours. Pick the window that looks most like your night.</p>
+    </div>
+
+    <img class="breeze" src="../kit/art/breeze-navy.svg" width="104" height="22" alt="">
+    <div class="moon" aria-hidden="true">
+      <span class="moon__seed" data-moon></span>
+      <span class="moon__note hand">yes, the moon is a makhana</span>
+    </div>
+
+    <div class="house">
+      <svg class="house__next house__next--left" viewBox="0 0 240 300" width="240" height="300" aria-hidden="true"><path d="M0 88 120 40l120 48v22h-14v190H14V110H0Z"/></svg>
+      <svg class="house__next house__next--right" viewBox="0 0 240 300" width="240" height="300" aria-hidden="true"><path d="M0 74 96 34l34 14V26h22v31l88 37v206H14V98H0Z"/></svg>
+      <svg class="house__roof" viewBox="0 0 400 80" width="400" height="80" aria-hidden="true"><path d="M0 58 200 4l114 31V8h-5V0h46v8h-5v36l50 14-6 22H6Z"/></svg>
+      <div class="house__wall">
+        <p class="house__line" data-fact="story.tagline">Better That Feels Good</p>
+        <div class="house__windows" role="radiogroup" aria-label="Flavour">
+          <div class="win"><input type="radio" name="window" id="w-himalayan-salt-pepper" value="himalayan-salt-pepper"><label for="w-himalayan-salt-pepper"><span class="win__pane"><img src="../kit/windows/himalayan-salt-pepper.webp" width="474" height="487" alt=""></span><span class="win__name"><span>Himalayan Salt &amp; Pepper</span></span></label></div>
+          <div class="win"><input type="radio" name="window" id="w-jalapeno-mint" value="jalapeno-mint"><label for="w-jalapeno-mint"><span class="win__pane"><img src="../kit/windows/jalapeno-mint.webp" width="474" height="487" alt=""></span><span class="win__name"><span>Jalapeño Mint</span></span></label></div>
+          <div class="win"><input type="radio" name="window" id="w-thai-sweet-heat" value="thai-sweet-heat" checked><label for="w-thai-sweet-heat"><span class="win__pane"><img src="../kit/windows/thai-sweet-heat.webp" width="474" height="487" alt="" fetchpriority="high"></span><span class="win__name"><span>Thai Sweet Heat</span></span></label></div>
+          <div class="win"><input type="radio" name="window" id="w-cheddar-cheezy-comfort" value="cheddar-cheezy-comfort"><label for="w-cheddar-cheezy-comfort"><span class="win__pane"><img src="../kit/windows/cheddar-cheezy-comfort.webp" width="474" height="487" alt=""></span><span class="win__name"><span>Cheddar Cheezy Comfort</span></span></label></div>
+          <div class="win"><input type="radio" name="window" id="w-tandoori-barbeque" value="tandoori-barbeque"><label for="w-tandoori-barbeque"><span class="win__pane"><img src="../kit/windows/tandoori-barbeque.webp" width="474" height="487" alt=""></span><span class="win__name"><span>Tandoori Barbeque</span></span></label></div>
+          <div class="win"><input type="radio" name="window" id="w-peri-peri-rush" value="peri-peri-rush"><label for="w-peri-peri-rush"><span class="win__pane"><img src="../kit/windows/peri-peri-rush.webp" width="474" height="487" alt=""></span><span class="win__name"><span>Peri Peri Rush</span></span></label></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ground" aria-hidden="true">
+      <div class="fence"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <img class="plant plant--one" src="../kit/art/plant-left-navy.svg" width="46" height="46" alt="">
+      <img class="plant plant--two" src="../kit/art/plant-right-navy.svg" width="37" height="35" alt="">
+      <span class="ground__road"></span>
+    </div>
+
+    <div class="chosen" id="chosen">
+      <div class="chosen__pack"><img src="../kit/packs/thai-sweet-heat-55g-front.webp" width="702" height="1100" alt="Thai Sweet Heat makhana, 55 g pouch, front" fetchpriority="high" data-pack></div>
+      <div class="chosen__info" data-needs-data>
+        <h2 class="stitch" data-name>Thai Sweet Heat</h2>
+        <p class="chosen__taste" data-taste></p>
+        <p class="chosen__story" data-story></p>
+        <div class="sizes" role="radiogroup" aria-label="Size" data-sizes></div>
+        <div class="chosen__till">
+          <div><p class="price" data-price></p><p class="price-note" data-price-note></p></div>
+          <div class="buy" data-buy data-more data-slug="thai-sweet-heat" data-size="55g"></div>
+        </div>
+        <p class="chosen__small"><span data-allergens></span> <a href="product.html" data-more-link>Ingredients, nutrition and more photos</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- section: what makhana is -->
+<section class="bowl">
+  <div class="wrap bowl__in">
+    <div class="bowl__words">
+      <h2>There’s a bowl in every window.</h2>
+      <p>Go back up and look. Beside the guitar, on the desk, next to the TV. That’s makhana: the seed of a lotus, popped until it’s light and crisp. Ours is roasted in olive oil and seasoned six ways.</p>
+      <p>Some of our packs say Makhana and some say Foxnut. It’s the same seed.</p>
+    </div>
+    <div class="bowl__pic">
+      <div class="bowl__heap"><img src="../kit/packs/raw-makhana-front.webp" width="788" height="1100" alt="Popped makhana up close: round, pale and speckled brown" loading="lazy"></div>
+      <svg class="bowl__dish" viewBox="0 0 600 330" width="600" height="330" aria-hidden="true"><path d="M0 0h600c0 96-78 158-186 170v18H186v-18C78 158 0 96 0 0Z"/><path d="M70 188h460v26H70ZM112 214h34l-22 116H90ZM454 214h34l22 116h-34ZM118 262h364v14H118Z"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- section: the shelf -->
+<section class="shelf" id="flavours">
+  <div class="wrap">
+    <div class="shelf__top">
+      <h2>Or just pick from the shelf.</h2>
+      <div class="sizes shelf__sizes" role="radiogroup" aria-label="Size of every pack on the shelf" data-shelf-sizes></div>
+    </div>
+    <ul class="shelf__row" data-shelf data-needs-data></ul>
+    <div class="shelf__each" data-each hidden>
+      <p><b>Can’t decide?</b> Turn on all the lights. One of each flavour, <span data-each-size></span>.</p>
+      <button type="button" class="btn" data-act="each" data-size="55g">Add all six for <span data-each-price></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- section: delivery -->
+<section class="post" id="delivery">
+  <div class="wrap post__in">
+    <div class="post__left">
+      <h2>It leaves Delhi within a day.</h2>
+      <figure class="post__jar">
+        <img src="../kit/photos/jar-lying-down.webp" width="1800" height="725" alt="A Tandoori Barbeque jar lying on its side" loading="lazy">
+        <figcaption class="hand">it sleeps on the way</figcaption>
+      </figure>
+    </div>
+    <dl class="post__facts">
+      <div><dt>When it comes</dt><dd data-fact="delivery.text">Ships from Delhi within 24 hours. Arrives in about 3 to 5 days, all over India.</dd></div>
+      <div><dt>What delivery costs</dt><dd data-delivery-cost></dd></div>
+      <div><dt>The launch offer</dt><dd>10% off everything. It comes off in the cart, no code to type.</dd></div>
+      <div><dt>How to pay</dt><dd data-fact="payment">UPI, cards and netbanking through Razorpay. No cash on delivery.</dd></div>
+      <div><dt>If something’s wrong</dt><dd><span data-fact="returns">Refund or replacement for a manufacturing defect. Send us a video.</span> Write to <a href="mailto:wecare@midnightbinge.com">wecare@midnightbinge.com</a>.</dd></div>
+    </dl>
+  </div>
+  <svg class="roofs" viewBox="0 0 1440 170" width="1440" height="170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 170V96l70-22 96 30v22h64V70L372 24l58 19V26h26v26l58 18v56h58V98l110-34 110 34v40h50V62l150-48 72 23V18h28v28l50 16v76h64v-30l92-28 92 28v-6l60-18v86Z"/></svg>
+</section>
+
+<!-- section: the founders -->
+<section class="story night" id="story">
+  <div class="wrap story__in">
+    <h2 class="story__start" data-fact="story.text.0">Most brands begin with a product. Midnight began with a feeling.</h2>
+    <article class="pane pane--one">
+      <h3>Akshit</h3>
+      <p data-fact="story.text.1">A feeling Akshit knew from long corporate nights: screens glowing past midnight, half-empty offices, a cold coffee, and a hand reaching for a snack out of habit, not hunger.</p>
+    </article>
+    <article class="pane pane--two">
+      <h3>Vansh</h3>
+      <p data-fact="story.text.2">A feeling Vansh knew from his father’s business: long days that start early and end late, and coming home tired enough to sit quietly, open a packet, and let the day loosen its grip.</p>
+    </article>
+    <p class="story__end" data-fact="story.text.3">Different lives. Same hour.</p>
+  </div>
+</section>
+</main>
+
+<!-- section: footer -->
+<footer class="end night">
+  <div class="end__street">
+    <p class="end__night hand">good night</p>
+    <svg viewBox="0 0 1440 240" width="1440" height="240" aria-hidden="true">
+      <path fill="#10163c" d="M0 240V110l90-30 100 32v20h70V92l120-38 120 38v148h130V120l110-36 110 36v24h60V96l130-42 60 19V56h26v26l54 17v42h70v-20l90-28 100 32v115Z"/>
+      <path fill="#1b2250" d="M610 240V92h-16l4-18 122-40 52 17V36h24v24l46 14 4 18h-16v148Z"/>
+      <image data-last-light href="../kit/windows/thai-sweet-heat.webp" x="684" y="112" width="72" height="74"/>
+    </svg>
+  </div>
+  <div class="end__ground">
+    <div class="wrap end__grid">
+      <div>
+        <img class="end__logo" src="../kit/logos/midnight-lavender.svg" width="1080" height="323" alt="Midnight" loading="lazy">
+        <p class="end__soft" data-fact="story.tagline">Better That Feels Good</p>
+      </div>
+      <div>
+        <h2>Sold by</h2>
+        <address><span data-fact="company.seller">Midnight Solutions LLP</span><br><span data-fact="company.address">B-10, 1st Floor, Mahendru Enclave, Delhi 110009</span></address>
+        <p class="end__soft">FSSAI licence <span data-fact="company.fssai">13325008000725</span></p>
+      </div>
+      <div>
+        <h2>Say hello</h2>
+        <ul class="end__list">
+          <li><a href="mailto:wecare@midnightbinge.com">wecare@midnightbinge.com</a></li>
+          <li><a href="tel:+919217020447">+91 92170 20447</a></li>
+          <li><a href="https://www.instagram.com/midnightbinge.in">Instagram</a></li>
+          <li><a href="index.html#delivery">Delivery and returns</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Phone only: one tap buys what's in the lit window. -->
+<div class="bar" data-bar hidden>
+  <a class="bar__what" href="#chosen"><img src="../kit/packs/thai-sweet-heat-55g-front.webp" width="702" height="1100" alt="" data-bar-pack><span><b data-bar-name></b><span data-bar-price></span></span></a>
+  <div class="buy" data-buy data-slug="thai-sweet-heat" data-size="55g"></div>
+</div>
+</body>
+</html>

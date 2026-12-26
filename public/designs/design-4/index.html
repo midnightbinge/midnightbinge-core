@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midnight makhana. Tell us what you feel like.</title>
+<meta name="description" content="Makhana is popped lotus seeds, roasted in olive oil. Six flavours. Tell us what you feel like and we'll pass you a pack.">
+<meta name="theme-color" content="#060b28">
+<link rel="icon" href="../kit/art/window-navy.svg" type="image/svg+xml">
+<link rel="preload" href="../kit/fonts/elsie.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../kit/fonts/borel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+<script src="../kit/data.js" defer></script>
+<script src="assets/shop.js" defer></script>
+<script src="assets/home.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the shop</a>
+
+<!-- section: header -->
+<header class="top">
+  <div class="wrap top__in">
+    <a class="top__logo" href="index.html"><img src="../kit/logos/midnight-lavender.svg" alt="Midnight, home" width="1080" height="323"></a>
+    <nav aria-label="Main" style="display:contents">
+      <a href="#six">All six</a>
+      <a class="top__story" href="#story">Our story</a>
+    </nav>
+    <button type="button" class="top__cart" data-cart-button data-act="open-cart">Cart (0)</button>
+  </div>
+</header>
+
+<main id="main">
+  <p class="oops" data-oops hidden>The shop didn’t load. Refresh the page, or write to us at wecare@midnightbinge.com.</p>
+  <noscript><p class="oops">This shop needs JavaScript to work. You can still write to us at wecare@midnightbinge.com.</p></noscript>
+
+  <!-- section: the sentence -->
+  <section class="ask" id="tonight" data-needs-shop aria-label="Tell us what you feel like">
+    <div class="ask__floor"></div>
+    <div class="ask__say">
+      <h1>Makhana is popped lotus seeds, roasted in olive oil. What do you feel like tonight?</h1>
+      <p class="sentence">
+        <span class="sentence__part">Something <span class="keep"><span data-blank="taste"></span>,</span></span>
+        <span class="sentence__part">enough for <span class="keep"><span data-blank="size"></span>.</span></span>
+        <span class="sentence__part">I can eat <span class="keep"><span data-blank="avoid"></span>.</span></span>
+      </p>
+    </div>
+    <div class="ask__answer" data-answer aria-live="polite"></div>
+    <div class="ask__stage" data-stage>
+      <figure class="ask__window">
+        <img data-window src="../kit/windows/thai-sweet-heat.webp" alt="" width="474" height="487">
+        <figcaption data-window-line></figcaption>
+      </figure>
+      <img class="ask__pack" data-pack src="../kit/packs/thai-sweet-heat-55g-front.webp" alt="Midnight Thai Sweet Heat, 55 g pouch" width="702" height="1100" fetchpriority="high">
+    </div>
+    <div class="ask__buy" data-ask-buy></div>
+    <div class="ask__facts">
+      <p data-fact="offer"></p>
+      <p data-fact="free"></p>
+      <p data-fact="ships"></p>
+    </div>
+  </section>
+
+  <!-- section: all six -->
+  <section class="six on-light" id="six" data-needs-shop>
+    <div class="wrap">
+      <h2>Or look at all six.</h2>
+      <p class="six__ask">
+        <span>I’d like the <span class="keep"><span data-blank="size-plain"></span>.</span></span>
+        <span>I can eat <span class="keep"><span data-blank="avoid"></span>.</span></span>
+      </p>
+      <p class="six__price" data-six-price></p>
+      <ul class="six__list" data-six></ul>
+    </div>
+  </section>
+
+  <!-- section: what makhana is -->
+  <section class="what" id="makhana">
+    <div class="wrap what__in">
+      <div class="what__text">
+        <h2>Never had makhana?</h2>
+        <p>It’s lotus seed, popped until it’s light. Some people call it foxnut, and so do some of our packs. Same thing.</p>
+        <p>We roast ours in olive oil and season it six ways. If a pack ever loses its crunch, 60 seconds in the microwave brings it back.</p>
+        <figure class="what__seeds">
+          <div class="what__crop"><img src="../kit/packs/raw-makhana-front.webp" alt="A close look at popped makhana: round, pale and speckled brown" width="788" height="1100" loading="lazy"></div>
+          <figcaption>Makhana, before we season it.</figcaption>
+        </figure>
+      </div>
+      <figure class="what__photo">
+        <img src="../kit/photos/pouch-held-striped-jumper.webp" alt="Someone in a striped jumper holding a pouch of Thai Sweet Heat" width="1800" height="1029" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <!-- section: the story -->
+  <figure class="bridge">
+    <img src="../kit/photos/three-pouches.webp" alt="Thai Sweet Heat, Tandoori Barbeque and Jalapeño Mint pouches standing against a lavender wall" width="1800" height="1124" loading="lazy">
+  </figure>
+  <section class="story" id="story" data-needs-shop>
+    <div class="wrap">
+      <p class="story__open" data-fact="feeling"></p>
+      <div class="story__two">
+        <p data-fact="akshit"></p>
+        <p data-fact="vansh"></p>
+      </div>
+      <svg class="story__meet" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#d6d2ff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="11 10">
+        <path vector-effect="non-scaling-stroke" d="M180 2C180 70 500 40 500 118"/>
+        <path vector-effect="non-scaling-stroke" d="M820 2C820 70 500 40 500 118"/>
+      </svg>
+      <div class="story__same">
+        <h2 data-fact="same"></h2>
+        <p data-fact="line"></p>
+        <a class="btn btn--tint" href="#tonight">Tell us about yours</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- section: before you order -->
+  <section class="know on-light" id="know" data-needs-shop>
+    <div class="wrap">
+      <h2>Before you order</h2>
+      <dl class="know__list">
+        <div><dt>When does it come?</dt><dd data-fact="delivery"></dd></div>
+        <div><dt>What does delivery cost?</dt><dd data-fact="fee"></dd></div>
+        <div><dt>How do I pay?</dt><dd data-fact="payment"></dd></div>
+        <div><dt>What if something’s wrong with it?</dt><dd data-fact="returns"></dd></div>
+        <div><dt>How do I keep it crisp?</dt><dd data-fact="storage"></dd></div>
+        <div><dt>Who do I talk to?</dt><dd><a data-mail href="mailto:wecare@midnightbinge.com">wecare@midnightbinge.com</a><br><a data-phone href="tel:+919217020447">+91 92170 20447</a></dd></div>
+      </dl>
+    </div>
+    <div class="garden" aria-hidden="true">
+      <img src="../kit/art/plant-left-navy.svg" alt="" width="46" height="46" loading="lazy">
+      <img src="../kit/art/plant-right-navy.svg" alt="" width="37" height="35" loading="lazy">
+    </div>
+  </section>
+</main>
+
+<!-- section: footer -->
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div>
+      <img class="foot__logo" src="../kit/logos/midnight-lavender.svg" alt="Midnight" width="1080" height="323" loading="lazy">
+      <p class="foot__line" data-fact="tagline"></p>
+    </div>
+    <address>
+      <p><b data-fact="seller"></b></p>
+      <p data-fact="address"></p>
+      <p>FSSAI <span data-fact="fssai"></span></p>
+      <p><a data-mail href="mailto:wecare@midnightbinge.com">wecare@midnightbinge.com</a></p>
+      <p><a data-phone href="tel:+919217020447">+91 92170 20447</a></p>
+    </address>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#tonight">Tell us what you feel like</a></li>
+        <li><a href="#six">All six flavours</a></li>
+        <li><a href="#makhana">What makhana is</a></li>
+        <li><a href="#know">Delivery and returns</a></li>
+        <li><a data-insta href="https://www.instagram.com/midnightbinge.in">Instagram</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

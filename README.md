@@ -1,6 +1,6 @@
 # Midnight Binge — Brand Website
 
-The official website for **Midnight Binge**, a premium makhana snack brand crafted for real moments. Built with Next.js, TypeScript, and Tailwind CSS.
+The official website for **Midnight Binge**, a makhana snack brand from Delhi. Built with Next.js, TypeScript, and Tailwind CSS.
 
 **Live:** [midnightbinge.com](https://midnightbinge.com)
 
@@ -8,12 +8,12 @@ The official website for **Midnight Binge**, a premium makhana snack brand craft
 
 - **Framework**: [Next.js 16 (App Router)](https://nextjs.org/)
 - **Styling**: [Tailwind CSS 4](https://tailwindcss.com/) via `@tailwindcss/postcss`
-- **Animations**: [Framer Motion 12](https://www.framer.com/motion/)
-- **Particles**: [TSParticles 3](https://particles.js.org/) (desktop-only, decorative)
+- **Animations**: [Framer Motion 15](https://www.framer.com/motion/)
+- **Particles**: [TSParticles 4](https://particles.js.org/) (desktop-only, decorative)
 - **Icons**: [Lucide React](https://lucide.dev/)
 - **Analytics**: [Vercel Analytics](https://vercel.com/analytics)
 - **Utilities**: clsx + tailwind-merge for `cn()` helper
-- **Language**: [TypeScript 5](https://www.typescriptlang.org/)
+- **Language**: [TypeScript 6](https://www.typescriptlang.org/)
 
 ## Brand Identity
 
@@ -62,6 +62,8 @@ src/
 │   ├── whats-inside/       # Ingredients & process
 │   ├── gifts/              # Gifting & corporate bundles
 │   ├── contact/            # Contact forms (tabbed)
+│   ├── shipping/           # Shipping policy
+│   ├── returns/            # Returns and refunds policy
 │   ├── privacy/            # Privacy policy
 │   ├── terms/              # Terms of use
 │   ├── error.tsx           # Error boundary
@@ -71,10 +73,11 @@ src/
 │   └── globals.css         # Theme variables, font-faces, global styles
 ├── components/
 │   ├── Navbar.tsx           # Fixed navbar with mobile menu + focus trap
-│   ├── Footer.tsx           # Footer with newsletter + social links
+│   ├── Footer.tsx           # Footer with company details + social links
 │   ├── ThemeProvider.tsx    # Dark/light theme context (localStorage)
 │   ├── MakhanaFloat.tsx     # TSParticles floating effect (desktop)
 │   ├── Analytics.tsx        # Vercel Analytics wrapper
+│   ├── PolicyPage.tsx       # Shared layout for shipping and returns
 │   └── home/               # Homepage sections
 │       ├── EntranceAnimation.tsx  # "11:59 → 12:00" intro (session-gated)
 │       ├── Hero.tsx               # Auto-sliding hero with parallax
@@ -82,11 +85,11 @@ src/
 │       ├── MoodSelector.tsx       # Interactive mood-based recommendations
 │       ├── Philosophy.tsx         # Brand beliefs
 │       ├── LifestyleBand.tsx      # Auto-scrolling image band
-│       ├── Testimonials.tsx       # Customer quotes
 │       └── ClosingBridge.tsx      # CTA bridge
 ├── data/
 │   └── products.ts          # Product catalog with typed interfaces
 └── lib/
+    ├── company.ts           # Company details and email links
     └── utils.ts             # cn() utility (clsx + tailwind-merge)
 ```
 
@@ -99,7 +102,7 @@ Custom dual-theme system using CSS custom properties and a `ThemeProvider`.
 - **Variables**: Defined in `src/app/globals.css` under `:root` and `.day-mode`.
 
 ### Product Data
-All product data lives in `src/data/products.ts` with typed interfaces (`Product`, `ProductSize`, `QuickCommerce`). Products include quick-commerce links to Blinkit, Zepto, and Amazon.
+All product data lives in `src/data/products.ts` with typed interfaces (`Product`, `ProductSize`). Ingredients and allergens come from the pack labels, and prices from the founders' price list.
 
 To add a new product, add an entry to the `products` array — the sitemap, range page, and product detail pages all derive from this data.
 
@@ -134,7 +137,8 @@ Configured in `next.config.ts`:
 
 ## Notes
 
-- **Forms** are UI placeholders — no backend is connected yet.
+- **Forms** open the visitor's email app with the message filled in. There is no backend.
+- **Design drafts** for the founders are at `/designs`, served from `public/designs/`. They are hidden from search engines.
 - **Tagline**: "Better that feels good." is the canonical brand tagline used site-wide.
 - **Images**: All product and lifestyle images served via `next/image` with AVIF/WebP optimization.
 

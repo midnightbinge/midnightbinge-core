@@ -4,30 +4,28 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
 import { Package, Sparkles, Heart } from "lucide-react";
+import { emailForm, mailto } from "@/lib/company";
 
 const occasions = [
   { id: "corporate", name: "Corporate Gifting", icon: Package },
   { id: "festive", name: "Festive Season", icon: Sparkles },
-  { id: "personal", name: "Personalized Bundles", icon: Heart },
+  { id: "personal", name: "Personalised Bundles", icon: Heart },
 ];
 
 const bundles = [
   { 
     name: "The Midnight Trio", 
-    desc: "A curated collection of our boldest roasted makhanas.", 
-    price: "₹450", 
+    desc: "Three of our boldest roasted makhana.", 
     image: "/products/thai_sweet_chilli.png" 
   },
   { 
     name: "The Complete Range", 
-    desc: "All 13 flavors. One box. Zero compromise.", 
-    price: "₹1,800", 
+    desc: "Every flavour, in one box.", 
     image: "/products/peri_peri_rush.png" 
   },
   { 
-    name: "Feisty Korean Pack", 
-    desc: "A bold kick of Gochugaru and a touch of sweetness.", 
-    price: "₹350", 
+    name: "Fiesty Korean Pack", 
+    desc: "Warm spices with a gentle smoky pull.", 
     image: "/products/feisty_korean_crispo.png" 
   },
 ];
@@ -40,14 +38,14 @@ export default function GiftsPage() {
       <div className="brand-pattern-bg" />
       
       {/* Hero Section */}
-      <section className="relative h-[60vh] min-h-[500px] flex items-center justify-center overflow-hidden">
+      <section className="relative bg-[#060b28] h-[60vh] min-h-[500px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-[url('/lifestyle/02.jpg')] bg-cover bg-center opacity-40 scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#060b28] to-transparent z-10" />
         
         <div className="relative z-20 text-center px-6">
-          <h1 className="text-6xl md:text-8xl font-display text-foreground mb-6">Give them a Midnight.</h1>
-          <p className="text-xl md:text-2xl text-muted font-display italic max-w-2xl mx-auto">
-            &ldquo;Because some moments are too good to keep to yourself.&rdquo;
+          <h1 className="text-6xl md:text-8xl font-display keep-white mb-6">Give them a Midnight.</h1>
+          <p className="text-xl md:text-2xl font-display keep-white italic max-w-2xl mx-auto">
+            Some moments are better shared.
           </p>
         </div>
       </section>
@@ -91,15 +89,15 @@ export default function GiftsPage() {
                 />
               </div>
               <h3 className="text-2xl font-display text-foreground mb-2">{bundle.name}</h3>
-              <p className="text-muted text-sm mb-8 flex-grow leading-relaxed italic">&ldquo;{bundle.desc}&rdquo;</p>
+              <p className="text-muted text-sm mb-8 flex-grow leading-relaxed italic">{bundle.desc}</p>
               <div className="w-full flex items-center justify-between mt-auto pt-6 border-t border-white/5">
-                <span className="text-foreground font-bold text-xl">{bundle.price}</span>
-                <button
-                  onClick={() => {}}
+                <span className="text-muted text-sm">Coming soon</span>
+                <a
+                  href={mailto(`${occasions.find((o) => o.id === activeOccasion)?.name}: ${bundle.name}`)}
                   className="px-6 py-2 bg-accent/10 hover:bg-accent text-accent hover:text-white rounded-full text-sm font-medium transition-all border border-accent/20 active:scale-95"
                 >
                   Enquire
-                </button>
+                </a>
               </div>
             </motion.div>
           ))}
@@ -111,20 +109,21 @@ export default function GiftsPage() {
         <div className="brand-pattern-bg opacity-[0.02]" />
         <div className="container mx-auto px-6 max-w-3xl relative z-10">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-display text-foreground mb-4">Corporate & Bulk</h2>
-            <p className="text-muted italic">&ldquo;Your brand, our crunch. A partnership made in the quiet hours.&rdquo;</p>
+            <h2 className="text-4xl md:text-5xl font-display text-foreground mb-4">Corporate and bulk</h2>
+            <p className="text-muted italic">For teams that work late, and people worth thanking.</p>
           </div>
 
-          <form className="space-y-6">
+          <form className="space-y-6" onSubmit={(e) => emailForm(e, "Corporate and bulk gifting")}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <input type="text" placeholder="Your Name" aria-label="Your Name" className="w-full rounded-xl px-6 py-4 outline-none focus:ring-2 focus:ring-accent/50 transition-all" />
-              <input type="email" placeholder="Work Email" aria-label="Work Email" className="w-full rounded-xl px-6 py-4 outline-none focus:ring-2 focus:ring-accent/50 transition-all" />
+              <input type="text" placeholder="Your Name" aria-label="Your Name" name="Name" required className="w-full rounded-xl px-6 py-4 outline-none focus:ring-2 focus:ring-accent/50 transition-all" />
+              <input type="email" placeholder="Work Email" aria-label="Work Email" name="Email" required className="w-full rounded-xl px-6 py-4 outline-none focus:ring-2 focus:ring-accent/50 transition-all" />
             </div>
-            <input type="text" placeholder="Company Name" aria-label="Company Name" className="w-full rounded-xl px-6 py-4 outline-none focus:ring-2 focus:ring-accent/50 transition-all" />
-            <textarea placeholder="Tell us about your gifting needs..." aria-label="Tell us about your gifting needs" rows={5} className="w-full rounded-xl px-6 py-4 outline-none focus:ring-2 focus:ring-accent/50 transition-all resize-none" />
-            <button type="button" className="w-full bg-accent hover:bg-accent-hover text-white rounded-xl py-4 font-medium transition-all shadow-lg hover:shadow-accent/20 active:scale-[0.99]">
-              Request a Proposal
+            <input type="text" placeholder="Company Name" aria-label="Company Name" name="Company" className="w-full rounded-xl px-6 py-4 outline-none focus:ring-2 focus:ring-accent/50 transition-all" />
+            <textarea placeholder="How many, who for, and by when?" aria-label="Tell us about your gifting needs" name="Message" required rows={5} className="w-full rounded-xl px-6 py-4 outline-none focus:ring-2 focus:ring-accent/50 transition-all resize-none" />
+            <button type="submit" className="w-full bg-accent hover:bg-accent-hover text-white rounded-xl py-4 font-medium transition-all shadow-lg hover:shadow-accent/20 active:scale-[0.99]">
+              Ask for a quote
             </button>
+            <p className="text-center text-sm text-muted">This opens your email app with the message ready to send.</p>
           </form>
         </div>
       </section>

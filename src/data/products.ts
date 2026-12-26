@@ -1,6 +1,7 @@
 export interface ProductSize {
   size: string;
-  price: string;
+  /** Left out when the founders haven’t set a price. */
+  price?: string;
 }
 
 export interface RelatedProduct {
@@ -9,281 +10,264 @@ export interface RelatedProduct {
   image: string;
 }
 
-export interface QuickCommerce {
-  name: "Blinkit" | "Zepto" | "Amazon";
-  url: string;
-}
-
 export interface Product {
   id: string;
   name: string;
   slug: string;
-  category: "Flavoured Makhana" | "Raw Makhana" | "Cripso";
+  category: "Roasted Makhana" | "Raw Makhana" | "Cripso";
   tagline: string;
   heartCopy: string;
   description: string;
   ingredients: string;
+  allergens: string;
   sizes: ProductSize[];
   priceRange: string;
   image: string;
   color: string;
-  isGlobal?: boolean;
   related: RelatedProduct[];
-  quickCommerce?: QuickCommerce[];
 }
 
-const DEFAULT_QC: QuickCommerce[] = [
-  { name: "Blinkit", url: "https://blinkit.com/s/?q=midnight+binge" },
-  { name: "Zepto", url: "https://www.zeptonow.com/search?query=midnight+binge" },
-  { name: "Amazon", url: "https://www.amazon.in/s?k=midnight+binge" },
+// Prices are MRP from the price list of 1 May 2026.
+const MAKHANA_SIZES: ProductSize[] = [
+  { size: "12 g", price: "₹30" },
+  { size: "55 g", price: "₹150" },
+  { size: "77 g jar", price: "₹199" },
 ];
+const CRIPSO_SIZES: ProductSize[] = [{ size: "50 g", price: "₹70" }];
 
+// The printed Cripso labels are being checked, so the site doesn't repeat them.
+const CRIPSO_INGREDIENTS = "We’re checking the full list for this pack.";
+const CRIPSO_ALLERGENS = "If you have an allergy, write to wecare@midnightbinge.com before you buy.";
+
+// Ingredients and allergens come from the back of each pack. Thai Sweet Heat's own allergen
+// line leaves out peanut, but its ingredients include it, so it's named here.
 export const products: Product[] = [
   {
     id: "thai-chilli",
-    name: "Thai Sweet Chilli",
-    slug: "thai-sweet-chilli",
-    category: "Flavoured Makhana",
-    tagline: "A bright, sharp kick balanced with a sweet, sticky finish.",
-    heartCopy: "Some nights need something bold. This is that crunch.",
-    description: "Made to keep you awake when the movie gets good. Roasted slow, seasoned with care.",
-    ingredients: "Makhana (Popped Lotus Seeds), Olive Oil, Sugar, Spices (Chilli, Garlic, Onion), Salt, Tamarind, Yeast Extract.",
-    sizes: [{ size: "20g", price: "₹50" }, { size: "60g", price: "₹150" }],
-    priceRange: "₹50 - ₹150",
+    name: "Thai Sweet Heat",
+    slug: "thai-sweet-heat",
+    category: "Roasted Makhana",
+    tagline: "A sweet start, a spicy finish.",
+    heartCopy: "For nights that need something bold.",
+    description: "Sweet first, then a slow chilli rise. Good company for a film that runs late.",
+    ingredients: "Foxnut, Olive Oil, Sugar, Spices & Condiments (Green Chilli, Onion, Fennel, Mace, Nutmeg), Edible Salt, Corn Starch, Acidifying Agent (INS 330), Peanut, Colour (INS 160C), Flavour Enhancer (INS 627, INS 631), Natural Antioxidant (Rosemary Extract).",
+    allergens: "Contains tree nuts and peanut. Made in a facility that also processes nuts and soya products. May contain foxnut shell pieces.",
+    sizes: MAKHANA_SIZES,
+    priceRange: "₹30 - ₹199",
     image: "/products/thai_sweet_chilli.png",
     color: "from-red-900/40",
     related: [
       { name: "Peri Peri Rush", slug: "peri-peri-rush", image: "/products/peri_peri_rush.png" },
-      { name: "Achari Punch Crispo", slug: "achari-punch-crispo", image: "/products/achari_punch_crispo.png" }
-    ],
-    quickCommerce: DEFAULT_QC
+      { name: "Achaari Punch Cripso", slug: "achari-punch-crispo", image: "/products/achari_punch_crispo.png" }
+    ]
   },
   {
     id: "peri-peri",
     name: "Peri Peri Rush",
     slug: "peri-peri-rush",
-    category: "Flavoured Makhana",
-    tagline: "A fiery blend of spices that hits just right.",
-    heartCopy: "For those who seek a thrill in every bite.",
-    description: "A little heat for a long evening. Clean ingredients, real spice, no compromise.",
-    ingredients: "Makhana, Olive Oil, Bird's Eye Chilli, Garlic, Paprika, Oregano, Salt.",
-    sizes: [{ size: "20g", price: "₹50" }, { size: "60g", price: "₹150" }],
-    priceRange: "₹50 - ₹150",
+    category: "Roasted Makhana",
+    tagline: "Bold spice, bright tang.",
+    heartCopy: "For the night you’re not ready to end.",
+    description: "A zesty, peppery punch, with a little heat for a long evening.",
+    ingredients: "Foxnut, Olive Oil, Spices & Condiments (Red Chilli, Onion, Dried Garlic, Carom Seeds, Cumin, Nutmeg, Mace, Black Pepper, Oregano), Salt, Corn Starch, Acidity Regulator (INS 330, INS 296), Natural Colour (INS 160C), Flavour Enhancer (INS 627, INS 631), Anticaking Agent (INS 551), Natural Antioxidant (Rosemary Extract).",
+    allergens: "Contains tree nuts. Made in a facility that also processes nuts and soya products. May contain foxnut shell pieces.",
+    sizes: MAKHANA_SIZES,
+    priceRange: "₹30 - ₹199",
     image: "/products/peri_peri_rush.png",
     color: "from-orange-900/40",
     related: [
-      { name: "Thai Sweet Chilli", slug: "thai-sweet-chilli", image: "/products/thai_sweet_chilli.png" },
-      { name: "Tomato Mexicana Crispo", slug: "tomato-mexicana-crispo", image: "/products/tomato_mexicana_crispo.png" }
-    ],
-    quickCommerce: DEFAULT_QC
+      { name: "Thai Sweet Heat", slug: "thai-sweet-heat", image: "/products/thai_sweet_chilli.png" },
+      { name: "Tomato Mexicana Cripso", slug: "tomato-mexicana-crispo", image: "/products/tomato_mexicana_crispo.png" }
+    ]
   },
   {
     id: "cheese",
-    name: "Cheddar Cheese Comfort",
-    slug: "cheddar-cheese-comfort",
-    category: "Flavoured Makhana",
-    tagline: "Velvety cheddar meets the perfect crunch.",
-    heartCopy: "A warm hug for your taste buds.",
-    description: "Comfort you can hear. Slow-roasted makhana with real cheddar seasoning.",
-    ingredients: "Makhana, Olive Oil, Cheese Powder, Whey Powder, Onion Powder, Salt.",
-    sizes: [{ size: "20g", price: "₹50" }, { size: "60g", price: "₹150" }],
-    priceRange: "₹50 - ₹150",
+    name: "Cheddar Cheezy Comfort",
+    slug: "cheddar-cheezy-comfort",
+    category: "Roasted Makhana",
+    tagline: "Creamy, with herbs.",
+    heartCopy: "For film nights and full sofas.",
+    description: "Creamy and herby, with a crunch you can hear over the TV.",
+    ingredients: "Foxnut, Olive Oil, Sugar, Spices and Condiments (Milk Solids, Tomato Powder), Salt, Corn Starch, Acidity Regulator (INS 330, INS 296), Herbs, Flavour Enhancer (INS 631, INS 627), Natural Colour (INS 160C), Anticaking Agent (INS 551), Natural Antioxidant (Rosemary Extract).",
+    allergens: "Contains milk and nuts. Made in a facility that also processes nuts and soya products. May contain foxnut shell pieces.",
+    sizes: MAKHANA_SIZES,
+    priceRange: "₹30 - ₹199",
     image: "/products/cheddar_cheese_comfort.png",
     color: "from-yellow-700/40",
     related: [
-      { name: "Ranch-O-Cheese Crispo", slug: "ranch-o-cheese-crispo", image: "/products/ranch_o_cheese_cripso.png" },
-      { name: "Himalayan Salt and Pepper", slug: "himalayan-salt-pepper", image: "/products/himalayan_salt_and_pepper.png" }
-    ],
-    quickCommerce: DEFAULT_QC
+      { name: "Ranch O’ Cheese Cripso", slug: "ranch-o-cheese-crispo", image: "/products/ranch_o_cheese_cripso.png" },
+      { name: "Himalayan Salt & Pepper", slug: "himalayan-salt-pepper", image: "/products/himalayan_salt_and_pepper.png" }
+    ]
   },
   {
     id: "tandoori",
-    name: "Tandoor Barbeque",
-    slug: "tandoor-barbeque",
-    category: "Flavoured Makhana",
-    tagline: "The essence of the clay oven, captured in a crunch.",
-    heartCopy: "Deep, smoky, and irresistibly bold.",
-    description: "Smoky. Slow. Satisfying. The kind of crunch that stays with you.",
-    ingredients: "Makhana, Olive Oil, Smoked Paprika, Cumin, Coriander, Black Salt, Natural Smoke Flavor.",
-    sizes: [{ size: "20g", price: "₹50" }, { size: "60g", price: "₹150" }],
-    priceRange: "₹50 - ₹150",
+    name: "Tandoori Barbeque",
+    slug: "tandoori-barbeque",
+    category: "Roasted Makhana",
+    tagline: "A bold, smoky crunch.",
+    heartCopy: "For slow evenings and long conversations.",
+    description: "Smoky and slow-roasted. The kind of crunch that stays with you.",
+    ingredients: "Foxnut, Olive Oil, Spices & Condiments (Red Chilli, Ginger, Ajwain, Dried Mango Powder, Garlic Powder, Onion Powder, Tomato, Hydrolyzed Vegetable Protein, Yeast Extract), Corn Starch, Acidity Regulator (INS 330), Flavour Enhancer (INS 627, INS 631), Anticaking Agent (INS 551), Natural Antioxidant (Rosemary Extract).",
+    allergens: "Contains tree nuts and soya. Made in a facility that also processes nuts and soya products. May contain foxnut shell pieces.",
+    sizes: MAKHANA_SIZES,
+    priceRange: "₹30 - ₹199",
     image: "/products/tandoor_barbeque.png",
     color: "from-red-950/40",
     related: [
-      { name: "Thai Sweet Chilli", slug: "thai-sweet-chilli", image: "/products/thai_sweet_chilli.png" },
-      { name: "Achari Punch Crispo", slug: "achari-punch-crispo", image: "/products/achari_punch_crispo.png" }
-    ],
-    quickCommerce: DEFAULT_QC
+      { name: "Thai Sweet Heat", slug: "thai-sweet-heat", image: "/products/thai_sweet_chilli.png" },
+      { name: "Achaari Punch Cripso", slug: "achari-punch-crispo", image: "/products/achari_punch_crispo.png" }
+    ]
   },
   {
     id: "mint",
-    name: "Jalapeno Mint",
+    name: "Jalapeño Mint",
     slug: "jalapeno-mint",
-    category: "Flavoured Makhana",
-    tagline: "A refreshing burst followed by a gentle heat.",
-    heartCopy: "Cool outside. Warm inside. Just like you.",
-    description: "A sophisticated balance of fresh mint and sharp jalapeno. Made for quiet moments.",
-    ingredients: "Makhana, Olive Oil, Dried Mint, Jalapeno Powder, Lime Juice Powder, Salt.",
-    sizes: [{ size: "20g", price: "₹50" }, { size: "60g", price: "₹150" }],
-    priceRange: "₹50 - ₹150",
+    category: "Roasted Makhana",
+    tagline: "Cool mint, sharp heat.",
+    heartCopy: "For late work and one last email.",
+    description: "Fresh at first bite, fiery at the finish.",
+    ingredients: "Foxnut, Olive Oil, Seasoning & Condiments (Salt, Sugar, Mango Powder, Mint Leaf, Chilli, Cumin, Black Pepper, Turmeric, Soya Sauce Powder), Flavour Enhancer (INS 627, INS 631), Acidity Regulator (INS 330), Natural Colour (INS 160), Anticaking Agent (INS 551), Thickening Agent (INS 414), Natural Antioxidant (Rosemary Extract).",
+    allergens: "Contains tree nuts and soya. Made in a facility that also processes nuts and soya products. May contain foxnut shell pieces.",
+    sizes: MAKHANA_SIZES,
+    priceRange: "₹30 - ₹199",
     image: "/products/jalapeno_mint.png",
     color: "from-green-900/40",
     related: [
-      { name: "Himalayan Salt and Pepper", slug: "himalayan-salt-pepper", image: "/products/himalayan_salt_and_pepper.png" },
-      { name: "Pure Raw Makhana", slug: "raw-makhana", image: "/products/raw_makhana.png" }
-    ],
-    quickCommerce: DEFAULT_QC
+      { name: "Himalayan Salt & Pepper", slug: "himalayan-salt-pepper", image: "/products/himalayan_salt_and_pepper.png" },
+      { name: "Raw Makhana", slug: "raw-makhana", image: "/products/raw_makhana.png" }
+    ]
   },
   {
     id: "salt-pepper",
-    name: "Himalayan Salt and Pepper",
+    name: "Himalayan Salt & Pepper",
     slug: "himalayan-salt-pepper",
-    category: "Flavoured Makhana",
-    tagline: "Pure Himalayan pink salt and freshly cracked black pepper.",
-    heartCopy: "Simple. Honest. Right.",
-    description: "The gold standard of snacking. Nothing hidden, just the seasoning you know.",
-    ingredients: "Makhana, Olive Oil, Himalayan Pink Salt, Black Pepper.",
-    sizes: [{ size: "20g", price: "₹50" }, { size: "60g", price: "₹150" }],
-    priceRange: "₹50 - ₹150",
+    category: "Roasted Makhana",
+    tagline: "Pure crunch, gentle salt, warm pepper.",
+    heartCopy: "For a good book and a quiet hour.",
+    description: "Pink salt and a warm hit of pepper. A classic that never goes out of style.",
+    ingredients: "Foxnut, Olive Oil, Pink Salt, Spice & Condiments (Pepper Powder), Corn Starch, Flavour Enhancer (INS 627, INS 631), Acidity Regulator (INS 330), Anticaking Agent (INS 551), Natural Antioxidant (Rosemary Extract).",
+    allergens: "Contains tree nuts. Made in a facility that also processes nuts and soya products. May contain foxnut shell pieces.",
+    sizes: MAKHANA_SIZES,
+    priceRange: "₹30 - ₹199",
     image: "/products/himalayan_salt_and_pepper.png",
     color: "from-zinc-800/40",
     related: [
-      { name: "Pure Raw Makhana", slug: "raw-makhana", image: "/products/raw_makhana.png" },
-      { name: "Jalapeno Mint", slug: "jalapeno-mint", image: "/products/jalapeno_mint.png" }
-    ],
-    quickCommerce: DEFAULT_QC
+      { name: "Raw Makhana", slug: "raw-makhana", image: "/products/raw_makhana.png" },
+      { name: "Jalapeño Mint", slug: "jalapeno-mint", image: "/products/jalapeno_mint.png" }
+    ]
   },
   {
     id: "raw-makhana",
-    name: "Pure Raw Makhana",
+    name: "Raw Makhana",
     slug: "raw-makhana",
     category: "Raw Makhana",
-    tagline: "Hand-picked, sun-dried, and ready for your creations.",
-    heartCopy: "Nothing added. Nothing hidden.",
-    description: "The ultimate blank canvas. Sourced with care, popped to perfection.",
-    ingredients: "100% Popped Lotus Seeds.",
-    sizes: [{ size: "100g", price: "₹200" }, { size: "200g", price: "₹380" }],
-    priceRange: "₹200 - ₹380",
+    tagline: "Naturally light, and ready for your kitchen.",
+    heartCopy: "Just makhana. Nothing added.",
+    description: "Plain makhana to roast, cook with or eat as it is.",
+    ingredients: "Foxnuts (Makhana).",
+    allergens: "Contains tree nuts. Packed in a unit that also processes nuts and dried fruits, so it may contain traces of other nuts or dried fruits.",
+    sizes: [{ size: "100 g" }, { size: "200 g" }],
+    priceRange: "Price coming soon",
     image: "/products/raw_makhana.png",
     color: "from-warm/20",
     related: [
-      { name: "Himalayan Salt and Pepper", slug: "himalayan-salt-pepper", image: "/products/himalayan_salt_and_pepper.png" },
-      { name: "Jalapeno Mint", slug: "jalapeno-mint", image: "/products/jalapeno_mint.png" }
-    ],
-    quickCommerce: DEFAULT_QC
+      { name: "Himalayan Salt & Pepper", slug: "himalayan-salt-pepper", image: "/products/himalayan_salt_and_pepper.png" },
+      { name: "Jalapeño Mint", slug: "jalapeno-mint", image: "/products/jalapeno_mint.png" }
+    ]
   },
   {
     id: "achari",
-    name: "Achari Punch Crispo",
+    name: "Achaari Punch Cripso",
     slug: "achari-punch-crispo",
     category: "Cripso",
-    tagline: "Tangy, spicy, and full of character.",
-    heartCopy: "A crunch that catches you off guard.",
-    description: "The classic Indian pickle flavor reimagined for a new kind of crunch.",
-    ingredients: "Corn, Popped Lotus Seeds, Olive Oil, Pickle Spice Blend (Mango, Lime, Chilli), Salt.",
-    sizes: [{ size: "25g", price: "₹30" }, { size: "50g", price: "₹60" }],
-    priceRange: "₹30 - ₹60",
+    tagline: "Sharp, lively, familiar.",
+    heartCopy: "For when plain won’t do.",
+    description: "Tangy and spicy, like the pickle jar at home. A light puff made from makhana.",
+    ingredients: CRIPSO_INGREDIENTS,
+    allergens: CRIPSO_ALLERGENS,
+    sizes: CRIPSO_SIZES,
+    priceRange: "₹70",
     image: "/products/achari_punch_crispo.png",
     color: "from-orange-700/40",
     related: [
-      { name: "Tomato Mexicana Crispo", slug: "tomato-mexicana-crispo", image: "/products/tomato_mexicana_crispo.png" },
-      { name: "Tandoor Barbeque", slug: "tandoor-barbeque", image: "/products/tandoor_barbeque.png" }
-    ],
-    quickCommerce: DEFAULT_QC
+      { name: "Tomato Mexicana Cripso", slug: "tomato-mexicana-crispo", image: "/products/tomato_mexicana_crispo.png" },
+      { name: "Tandoori Barbeque", slug: "tandoori-barbeque", image: "/products/tandoor_barbeque.png" }
+    ]
   },
   {
     id: "mexican",
-    name: "Tomato Mexicana Crispo",
+    name: "Tomato Mexicana Cripso",
     slug: "tomato-mexicana-crispo",
     category: "Cripso",
-    tagline: "The zest of sun-ripened tomatoes with Mexican herbs.",
-    heartCopy: "Bright, bold, and gone too fast.",
-    description: "Fresh and vibrant. Made for the moments when you need a little more color.",
-    ingredients: "Corn, Popped Lotus Seeds, Olive Oil, Tomato Powder, Herb Blend, Salt.",
-    sizes: [{ size: "25g", price: "₹30" }, { size: "50g", price: "₹60" }],
-    priceRange: "₹30 - ₹60",
+    tagline: "A sharp, fiery kick.",
+    heartCopy: "For days that ran long.",
+    description: "Tomato with a kick that wakes you up. A light puff made from makhana.",
+    ingredients: CRIPSO_INGREDIENTS,
+    allergens: CRIPSO_ALLERGENS,
+    sizes: CRIPSO_SIZES,
+    priceRange: "₹70",
     image: "/products/tomato_mexicana_crispo.png",
     color: "from-red-800/40",
     related: [
-      { name: "Feisty Korean Crispo", slug: "feisty-korean-crispo", image: "/products/feisty_korean_crispo.png" },
+      { name: "Fiesty Korean Cripso", slug: "feisty-korean-crispo", image: "/products/feisty_korean_crispo.png" },
       { name: "Peri Peri Rush", slug: "peri-peri-rush", image: "/products/peri_peri_rush.png" }
-    ],
-    quickCommerce: DEFAULT_QC
+    ]
   },
   {
     id: "korean",
-    name: "Feisty Korean Crispo",
+    name: "Fiesty Korean Cripso",
     slug: "feisty-korean-crispo",
     category: "Cripso",
-    tagline: "A bold kick of Gochugaru and a touch of sweetness.",
-    heartCopy: "Some cravings don't wait for permission.",
-    description: "The trendiest crunch in the night. Intense, satisfying, and deeply flavorful.",
-    ingredients: "Corn, Popped Lotus Seeds, Olive Oil, Korean Spice Blend, Soy Sauce Powder, Ginger, Garlic, Salt.",
-    sizes: [{ size: "25g", price: "₹30" }, { size: "50g", price: "₹60" }],
-    priceRange: "₹30 - ₹60",
+    tagline: "Warm spices, a gentle smoky pull.",
+    heartCopy: "For the craving that won’t wait.",
+    description: "Like the first bite of your favourite curry, in a light puff made from makhana.",
+    ingredients: CRIPSO_INGREDIENTS,
+    allergens: CRIPSO_ALLERGENS,
+    sizes: CRIPSO_SIZES,
+    priceRange: "₹70",
     image: "/products/feisty_korean_crispo.png",
     color: "from-red-950/40",
     related: [
-      { name: "Tomato Mexicana Crispo", slug: "tomato-mexicana-crispo", image: "/products/tomato_mexicana_crispo.png" },
-      { name: "Mystery Masala Crispo", slug: "mystery-masala-crispo", image: "/products/mystery_masala_crispo.png" }
-    ],
-    quickCommerce: DEFAULT_QC
+      { name: "Tomato Mexicana Cripso", slug: "tomato-mexicana-crispo", image: "/products/tomato_mexicana_crispo.png" },
+      { name: "Mystery Masala Cripso", slug: "mystery-masala-crispo", image: "/products/mystery_masala_crispo.png" }
+    ]
   },
   {
     id: "mystery",
-    name: "Mystery Masala Crispo",
+    name: "Mystery Masala Cripso",
     slug: "mystery-masala-crispo",
     category: "Cripso",
-    tagline: "An enigmatic blend that reveals a new note with every bite.",
-    heartCopy: "A flavour that keeps you guessing.",
-    description: "Can you solve the crunch? A complex seasoning blend for those who love a challenge.",
-    ingredients: "Corn, Popped Lotus Seeds, Olive Oil, Proprietary Spice Blend, Salt.",
-    sizes: [{ size: "25g", price: "₹30" }, { size: "50g", price: "₹60" }],
-    priceRange: "₹30 - ₹60",
+    tagline: "Like a childhood chaat break.",
+    heartCopy: "For evenings that feel like simpler ones.",
+    description: "Tangy tomato, light masala and a street-side crunch. A light puff made from makhana.",
+    ingredients: CRIPSO_INGREDIENTS,
+    allergens: CRIPSO_ALLERGENS,
+    sizes: CRIPSO_SIZES,
+    priceRange: "₹70",
     image: "/products/mystery_masala_crispo.png",
     color: "from-indigo-900/40",
     related: [
-      { name: "Feisty Korean Crispo", slug: "feisty-korean-crispo", image: "/products/feisty_korean_crispo.png" },
-      { name: "Ranch-O-Cheese Crispo", slug: "ranch-o-cheese-crispo", image: "/products/ranch_o_cheese_cripso.png" }
-    ],
-    quickCommerce: DEFAULT_QC
+      { name: "Fiesty Korean Cripso", slug: "feisty-korean-crispo", image: "/products/feisty_korean_crispo.png" },
+      { name: "Ranch O’ Cheese Cripso", slug: "ranch-o-cheese-crispo", image: "/products/ranch_o_cheese_cripso.png" }
+    ]
   },
   {
     id: "ranch",
-    name: "Ranch-O-Cheese Crispo",
+    name: "Ranch O’ Cheese Cripso",
     slug: "ranch-o-cheese-crispo",
     category: "Cripso",
-    tagline: "Cool ranch herbs meet rich cheddar cheese.",
-    heartCopy: "Creamy, cheesy, and absolutely addictive.",
-    description: "Double the indulgence. A balanced seasoning that respects the crunch.",
-    ingredients: "Corn, Popped Lotus Seeds, Olive Oil, Cheese Powder, Buttermilk Powder, Garlic, Onion, Herbs, Salt.",
-    sizes: [{ size: "25g", price: "₹30" }, { size: "50g", price: "₹60" }],
-    priceRange: "₹30 - ₹60",
+    tagline: "Cool and creamy, with a soft onion lift.",
+    heartCopy: "For when you want something easy.",
+    description: "A simple, comforting taste that always hits right. A light puff made from makhana.",
+    ingredients: CRIPSO_INGREDIENTS,
+    allergens: CRIPSO_ALLERGENS,
+    sizes: CRIPSO_SIZES,
+    priceRange: "₹70",
     image: "/products/ranch_o_cheese_cripso.png",
     color: "from-blue-900/40",
     related: [
-      { name: "Mystery Masala Crispo", slug: "mystery-masala-crispo", image: "/products/mystery_masala_crispo.png" },
-      { name: "Cheddar Cheese Comfort", slug: "cheddar-cheese-comfort", image: "/products/cheddar_cheese_comfort.png" }
-    ],
-    quickCommerce: DEFAULT_QC
-  },
-  {
-    id: "truffle",
-    name: "Truffle",
-    slug: "truffle",
-    category: "Flavoured Makhana",
-    tagline: "Earthy, rich, and unforgettable.",
-    heartCopy: "The gold standard of earthiness.",
-    description: "A sophisticated crunch for the discerning night. Coming soon to your quiet hours.",
-    ingredients: "Makhana, Olive Oil, Black Truffle Salt, Natural Truffle Aroma.",
-    sizes: [],
-    priceRange: "Coming Soon",
-    image: "/products/07.png",
-    isGlobal: true,
-    color: "from-zinc-900/60",
-    related: [
-      { name: "Cheddar Cheese Comfort", slug: "cheddar-cheese-comfort", image: "/products/cheddar_cheese_comfort.png" },
-      { name: "Pure Raw Makhana", slug: "raw-makhana", image: "/products/raw_makhana.png" }
+      { name: "Mystery Masala Cripso", slug: "mystery-masala-crispo", image: "/products/mystery_masala_crispo.png" },
+      { name: "Cheddar Cheezy Comfort", slug: "cheddar-cheezy-comfort", image: "/products/cheddar_cheese_comfort.png" }
     ]
   }
 ];

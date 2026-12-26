@@ -5,18 +5,18 @@ import { Heart, ShieldCheck, Clock } from "lucide-react";
 
 const beliefs = [
   {
-    title: "Comfort by Design",
-    desc: "We believe better ingredients should taste like a reward. Sourced with care, made for your quietest hours.",
+    title: "Comfort",
+    desc: "Something small to make a long day feel lighter.",
     icon: Heart
   },
   {
-    title: "Radical Honesty",
-    desc: "Roasted slow in olive oil. Nothing hidden, just the seasoning you know. An indulgence that respects your body.",
+    title: "Honesty",
+    desc: "Roasted in olive oil, seasoned with care. Every makhana’s page lists its ingredients and allergens.",
     icon: ShieldCheck
   },
   {
-    title: "Real Moments",
-    desc: "From the afternoon pause to the midnight screen glow. We craft snacks for the moments that make you human.",
+    title: "Your Midnight",
+    desc: "The film that runs late, the work that runs later, the book you can’t put down. We make snacks for those.",
     icon: Clock
   }
 ];

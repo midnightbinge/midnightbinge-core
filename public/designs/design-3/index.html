@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midnight roasted makhana: one night, six windows</title>
+<meta name="description" content="Midnight is roasted makhana, the popped seed of the lotus, roasted in olive oil. Six flavours, each with a window of its own.">
+<link rel="icon" href="../kit/art/window-navy.svg" type="image/svg+xml">
+<link rel="preload" href="../kit/fonts/elsie.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/cart.css">
+<link rel="stylesheet" href="css/home.css">
+<script src="../kit/data.js"></script>
+<script src="js/common.js" defer></script>
+<script src="js/cart.js" defer></script>
+<script src="js/home.js" defer></script>
+</head>
+<body data-page="home">
+<a class="skip" href="#main">Skip to the book</a>
+
+<!-- SECTION: header -->
+<header class="site-header">
+  <div class="site-header__bar">
+    <a class="brand" href="index.html" aria-label="Midnight, home"><img src="../kit/logos/midnight-navy.svg" width="1080" height="323" alt="Midnight"></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#contents">Contents</a>
+    </nav>
+    <button type="button" class="cart-btn" data-cart-open aria-haspopup="dialog" aria-label="Open cart, 0 packs">Cart <span class="cart-btn__count" data-cart-count>0</span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- SECTION: cover -->
+<section class="cover" aria-labelledby="cover-title">
+  <div class="cover__inner">
+    <div class="cover__text">
+      <p class="cover__note hand">Everyone has a Midnight.</p>
+      <h1 id="cover-title"><span>One night,</span> <span>six windows.</span></h1>
+      <p class="cover__lede">Midnight is roasted makhana. Makhana is the popped seed of the lotus, light and crisp, roasted in olive oil. Six flavours, and each one has a window of its own.</p>
+      <div class="cover__actions">
+        <a class="btn" href="#contents">Choose a flavour</a>
+        <a class="btn btn--ghost" href="#window-1">Read the first window</a>
+      </div>
+      <p class="cover__price">Pouches from <span id="cover-from">&#8377;30</span>. MRP, inclusive of all taxes.</p>
+    </div>
+
+    <div class="house" role="group" aria-label="Six windows, one for each flavour">
+      <span class="house__chimney" aria-hidden="true"></span>
+      <span class="house__roof" aria-hidden="true"></span>
+      <div class="house__body">
+        <p class="house__sign" aria-hidden="true">Better That Feels Good</p>
+        <ol class="house__windows">
+          <li style="--i:0"><a class="win" href="#window-1" style="--tint:#dff1fa" aria-label="Window 1, Tandoori Barbeque"><img src="../kit/windows/tandoori-barbeque.webp" width="474" height="487" alt="A man in a rocking chair, a cat asleep on the floor" fetchpriority="high"><span class="win__veil" aria-hidden="true"></span><span class="win__no" aria-hidden="true">1</span></a></li>
+          <li style="--i:1"><a class="win" href="#window-2" style="--tint:#fbdde5" aria-label="Window 2, Himalayan Salt &amp; Pepper"><img src="../kit/windows/himalayan-salt-pepper.webp" width="474" height="487" alt="A girl reading, with a hot cup and a bowl beside her" fetchpriority="high"><span class="win__veil" aria-hidden="true"></span><span class="win__no" aria-hidden="true">2</span></a></li>
+          <li style="--i:2"><a class="win" href="#window-3" style="--tint:#dcfbee" aria-label="Window 3, Jalapeño Mint"><img src="../kit/windows/jalapeno-mint.webp" width="474" height="487" alt="A man working late at a laptop" fetchpriority="high"><span class="win__veil" aria-hidden="true"></span><span class="win__no" aria-hidden="true">3</span></a></li>
+          <li style="--i:3"><a class="win" href="#window-4" style="--tint:#fde0e0" aria-label="Window 4, Thai Sweet Heat"><img src="../kit/windows/thai-sweet-heat.webp" width="474" height="487" alt="A man playing the guitar on a stool" fetchpriority="high"><span class="win__veil" aria-hidden="true"></span><span class="win__no" aria-hidden="true">4</span></a></li>
+          <li style="--i:4"><a class="win" href="#window-5" style="--tint:#fdf1da" aria-label="Window 5, Cheddar Cheezy Comfort"><img src="../kit/windows/cheddar-cheezy-comfort.webp" width="474" height="487" alt="A family on the sofa in front of the TV" fetchpriority="high"><span class="win__veil" aria-hidden="true"></span><span class="win__no" aria-hidden="true">5</span></a></li>
+          <li style="--i:5"><a class="win" href="#window-6" style="--tint:#fde5df" aria-label="Window 6, Peri Peri Rush"><img src="../kit/windows/peri-peri-rush.webp" width="474" height="487" alt="A couple dancing in the living room" fetchpriority="high"><span class="win__veil" aria-hidden="true"></span><span class="win__no" aria-hidden="true">6</span></a></li>
+        </ol>
+      </div>
+      <img class="house__plant house__plant--l" src="../kit/art/plant-left-navy.svg" width="63" height="62" alt="" aria-hidden="true">
+      <img class="house__plant house__plant--r" src="../kit/art/plant-right-navy.svg" width="63" height="62" alt="" aria-hidden="true">
+    </div>
+  </div>
+  <div class="cover__ground" aria-hidden="true"></div>
+</section>
+
+<noscript><p class="noscript">The flavours and the cart need JavaScript. Turn it on and this page fills in.</p></noscript>
+
+<!-- SECTION: contents -->
+<section class="contents" id="contents" aria-labelledby="contents-title">
+  <div class="wrap contents__grid">
+    <div class="contents__intro">
+      <h2 id="contents-title">Contents</h2>
+      <p>Six windows, six flavours. Pick a size, add what you like, or turn to a window and read first.</p>
+      <fieldset class="sizepick" id="toc-sizes">
+        <legend>Size for every flavour</legend>
+        <div class="sizepick__opts" id="toc-size-opts"></div>
+      </fieldset>
+      <p class="contents__fine" id="toc-fine"></p>
+    </div>
+    <ol class="toc" id="toc" aria-label="The six flavours"></ol>
+  </div>
+</section>
+
+<!-- SECTION: foreword -->
+<section class="foreword on-dark" id="how-it-began" aria-labelledby="foreword-title">
+  <div class="wrap foreword__grid">
+    <div>
+      <h2 id="foreword-title" class="foreword__label">How it began</h2>
+      <p class="foreword__lead" id="foreword-lead"></p>
+    </div>
+    <div class="foreword__text" id="foreword-text"></div>
+  </div>
+  <div class="dashes dashes--lav" aria-hidden="true"></div>
+</section>
+
+<!-- SECTION: windows (rendered from data.js) -->
+<div id="windows"></div>
+
+<!-- SECTION: before you order -->
+<section class="order" id="order" aria-labelledby="order-title">
+  <div class="wrap order__grid">
+    <h2 id="order-title">Before you order</h2>
+    <dl class="notes" id="order-notes"></dl>
+  </div>
+  <div class="order__ground" aria-hidden="true">
+    <img src="../kit/art/plant-left-navy.svg" width="63" height="62" alt="">
+    <span class="order__fence"></span>
+    <img src="../kit/art/plant-right-navy.svg" width="63" height="62" alt="">
+  </div>
+</section>
+
+</main>
+
+<!-- SECTION: footer -->
+<footer class="site-footer on-dark">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <img src="../kit/logos/midnight-lavender.svg" width="1080" height="323" alt="Midnight">
+      <p class="footer__sign" data-tagline></p>
+    </div>
+    <div class="footer__facts">
+      <section>
+        <h2>Sold by</h2>
+        <address><span data-co="seller"></span><br><span data-co="address"></span><br>FSSAI <span data-co="fssai"></span></address>
+      </section>
+      <section>
+        <h2>Write or call</h2>
+        <p><a data-co="email" href="#"></a></p>
+        <p><a data-co="phone" href="#"></a></p>
+        <p><a data-co="instagram" href="#" rel="noopener"></a></p>
+      </section>
+      <section class="footer__links">
+        <h2>Turn to</h2>
+        <ul>
+          <li><a href="#contents">Contents</a></li>
+          <li><a href="#order">Before you order</a></li>
+        </ul>
+      </section>
+    </div>
+    <p class="footer__fine">Made by <span data-co="maker"></span>, FSSAI <span data-co="maker_fssai"></span>. Country of origin: <span data-co="country_of_origin"></span>.</p>
+  </div>
+</footer>
+
+<!-- SECTION: cart drawer -->
+<dialog id="cart" class="cart" aria-labelledby="cart-title">
+  <div class="cart__panel">
+    <div class="cart__head">
+      <h2 id="cart-title">Your cart</h2>
+      <button type="button" class="cart__close" data-cart-close>Close</button>
+    </div>
+    <div class="cart__body" id="cart-body"></div>
+    <div class="cart__foot" id="cart-foot" hidden></div>
+  </div>
+</dialog>
+<div class="sr-only" id="live" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,258 @@
+/* ==========================================================================
+   Midnight, design-2: home page
+   ========================================================================== */
+
+/* ---------- Section: shopfront ---------- */
+.shop { padding: 14px clamp(8px, 2.4vw, 40px) 0; }
+.shop-frame {
+  position: relative;
+  max-width: 1400px; margin: 0 auto;
+  color: var(--ink);
+  /* The shop's light: brightest under the tube light, lavender everywhere else. */
+  background: linear-gradient(180deg, #ecebff 0, var(--lav) 280px);
+  border-radius: 6px 6px 0 0;
+  overflow: clip;
+}
+/* Rolled-up shutter at the top of the opening: metal ribs in the support colours. */
+.shutter {
+  height: clamp(22px, 3.2vw, 42px);
+  background: repeating-linear-gradient(180deg, var(--teal) 0 2px, var(--tiber) 2px 7px);
+  border-bottom: 6px solid var(--navy);
+  position: relative;
+}
+.shutter span { position: absolute; bottom: -6px; width: 34px; height: 9px; background: var(--navy); border-radius: 0 0 4px 4px; }
+.shutter span:first-child { left: 28%; }
+.shutter span:last-child { right: 28%; }
+/* The tube light: the one glow on the page, because it is the light that's on. */
+.tube {
+  width: min(46%, 420px); height: 5px; margin: 10px auto 0; border-radius: 3px;
+  background: #fbfbff;
+  box-shadow: 0 0 18px 6px rgba(255, 255, 255, .75), 0 0 60px 20px rgba(255, 255, 255, .35);
+}
+
+.shop-inner {
+  display: grid; gap: 40px;
+  padding: clamp(18px, 4vw, 48px) clamp(14px, 4vw, 48px) clamp(40px, 6vw, 72px);
+}
+@media (min-width: 1100px) {
+  .shop-inner { grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: start; }
+}
+
+/* Hanging sign: floats so the headline wraps around it. */
+.sign {
+  float: right; position: relative; margin: 6px 0 12px 14px;
+  background: var(--navy); color: var(--lav);
+  padding: 6px 14px 9px; border-radius: 6px;
+  font-size: clamp(.9375rem, .8rem + .6vw, 1.25rem); line-height: 1.2;
+  transform: rotate(2deg); transform-origin: top center;
+}
+.sign::before, .sign::after { /* the two strings it hangs from */
+  content: ""; position: absolute; bottom: 100%; width: 1.5px; height: 60px; background: var(--navy);
+}
+.sign::before { left: 18%; }
+.sign::after { right: 18%; }
+
+.intro { max-width: 52rem; }
+.intro h1 { font-size: clamp(2.2rem, 1.25rem + 4vw, 4.4rem); max-width: 16ch; }
+.lede { margin-top: 16px; font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); max-width: 36em; color: var(--ink-soft); }
+.terms-line { margin-top: 14px; font-weight: 500; font-size: .9375rem; display: flex; flex-wrap: wrap; gap: 2px 28px; }
+.terms-line span { display: block; }
+.bill-inline .receipt-empty .btn { display: none; } /* the shelf is right beside it */
+
+/* ---------- Size switch ---------- */
+.shelf-area { margin-top: clamp(24px, 4vw, 40px); outline: none; }
+.size-switch { border: 0; padding: 0; margin: 0 0 clamp(26px, 4vw, 40px); min-width: 0; }
+.size-switch legend { font-size: .875rem; font-weight: 500; color: var(--ink-soft); margin-bottom: 8px; padding: 0; }
+.size-opts { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 520px; }
+.size-opt { position: relative; }
+.size-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; }
+.size-opt span {
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  min-height: 56px; padding: 6px 8px; height: 100%;
+  border: 2px solid var(--navy); margin-left: -2px;
+  font-weight: 500; font-size: .875rem; line-height: 1.25;
+  transition: background-color .15s, color .15s;
+}
+.size-opt:first-child span { margin-left: 0; border-radius: var(--r-btn) 0 0 var(--r-btn); }
+.size-opt:last-child span { border-radius: 0 var(--r-btn) var(--r-btn) 0; }
+.size-opt b { font-weight: 600; font-size: 1rem; }
+.size-opt input:hover + span { background: rgba(6, 11, 40, .08); }
+.size-opt input:checked + span { background: var(--navy); color: var(--lav); }
+.size-opt input:focus-visible + span { outline: 3px solid var(--navy); outline-offset: 3px; position: relative; z-index: 1; }
+
+/* ---------- Section: the shelf ---------- */
+.shelf { --pack-h: 196px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; column-gap: 0; }
+@media (min-width: 640px) { .shelf { --pack-h: 236px; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 48px; } }
+@media (min-width: 1100px) { .shelf { --pack-h: 262px; } }
+.shelf-msg { grid-column: 1 / -1; padding: 24px 0; font-weight: 500; }
+.shelf-msg a { font-weight: 600; }
+
+.slot { display: flex; flex-direction: column; padding: 0 clamp(6px, 1.2vw, 14px); min-width: 0; }
+.slot-pack {
+  position: relative; display: flex; align-items: flex-end; justify-content: center;
+  height: var(--pack-h); margin-bottom: 14px; text-decoration: none;
+}
+.slot-pack img {
+  height: calc(var(--pack-h) - 8px); width: auto; max-width: 100%; object-fit: contain; object-position: bottom;
+  filter: drop-shadow(0 6px 5px rgba(6, 11, 40, .28)); /* contact shadow: the pack stands on the plank */
+  position: relative; z-index: 1;
+  transition: transform .22s var(--ease);
+}
+/* The plank: segments meet across slots so each row reads as one shelf. */
+.slot-pack::after {
+  content: ""; position: absolute; z-index: 0; bottom: -14px; height: 14px;
+  left: calc(-1 * clamp(6px, 1.2vw, 14px)); right: calc(-1 * clamp(6px, 1.2vw, 14px));
+  background: linear-gradient(var(--wood-top) 0 5px, var(--wood) 5px);
+  box-shadow: 0 10px 12px -6px rgba(6, 11, 40, .4);
+}
+.slot-pack:focus-visible { outline-offset: 4px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .slot-pack:hover img { transform: translateY(-6px); }
+}
+.slot-pack.lift img { animation: lift .5s var(--ease); }
+@keyframes lift { 40% { transform: translateY(-14px); } }
+
+/* Price card: paper, hung just under the plank. */
+.tag {
+  flex: 1; display: flex; flex-direction: column;
+  margin-top: 12px; padding: 12px 12px 14px;
+  background: var(--paper); border-radius: 0 0 var(--r-paper) var(--r-paper);
+  position: relative;
+}
+.tag::before { /* the clip that holds the card to the plank edge */
+  content: ""; position: absolute; top: -12px; left: 50%; width: 22px; height: 12px; margin-left: -11px;
+  background: var(--wood); border-radius: 0 0 3px 3px;
+}
+.tag-name { font: 600 1rem/1.25 var(--f-body); }
+.tag-name a { text-decoration: none; }
+.tag-name a:hover { text-decoration: underline; }
+.tag-taste { font-size: .8125rem; line-height: 1.4; color: var(--ink-soft-paper); margin-top: 3px; }
+.tag-price { margin-top: auto; padding-top: 10px; font: 600 clamp(1.75rem, 1.35rem + 1.4vw, 2.25rem)/1.05 var(--f-body); font-variant-numeric: tabular-nums; }
+.tag-meta { font-size: .8125rem; color: var(--ink-soft-paper); margin-top: 3px; }
+
+.slot { container-type: inline-size; }
+.tag-meta span { display: block; }
+@container (min-width: 200px) {
+  .tag-meta span { display: inline; }
+  .tag-meta span + span::before { content: "· "; }
+}
+.qty-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@container (min-width: 190px) { .qty-word { position: static; width: auto; height: auto; overflow: visible; clip: auto; } }
+.slot-buy { margin-top: 10px; min-height: 48px; }
+.slot-buy .btn { width: 100%; padding: 0 10px; }
+.slot-buy .stepper { display: flex; width: 100%; min-height: 48px; color: var(--ink); background: var(--paper); }
+.slot-buy .stepper .qty { flex: 1; display: flex; align-items: center; justify-content: center; gap: .3em; font-size: .875rem; font-weight: 600; white-space: nowrap; }
+
+/* ---------- Inline bill (wide screens) ---------- */
+.bill-inline { display: none; }
+@media (min-width: 1100px) {
+  .bill-inline {
+    display: block; position: sticky; top: calc(var(--header-h) + 18px);
+    max-height: calc(100dvh - var(--header-h) - 36px); overflow-y: auto; overscroll-behavior: contain;
+    padding: 0 6px 14px; margin: 0 -6px;
+    scrollbar-width: thin;
+  }
+  .bill-inline .receipt { box-shadow: 0 14px 24px -14px rgba(6, 11, 40, .45); } /* the bill sits on top of the counter */
+}
+
+/* ---------- Section: the counter ---------- */
+.counter { background: var(--tiber); color: var(--lav); border-top: 16px solid var(--wood); position: relative; }
+.counter::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 5px; background: var(--wood-top); }
+.counter-in { padding: clamp(32px, 5vw, 56px) clamp(16px, 4vw, 48px) clamp(36px, 5vw, 60px); }
+.counter h2 { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); }
+.rules { display: grid; gap: 22px 40px; margin-top: 24px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .rules { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .rules { grid-template-columns: repeat(3, 1fr); } }
+.rules dt { font-weight: 600; font-size: 1.0625rem; }
+.rules dd { color: var(--lav); opacity: 1; margin-top: 4px; max-width: 32em; }
+.rules dd small { display: block; color: #c3c0ef; font-size: .875rem; margin-top: 4px; }
+
+/* ---------- Section: the lane ---------- */
+.lane { position: relative; padding: clamp(64px, 10vw, 128px) 0 0; background: var(--navy); }
+.lane-head { max-width: 40rem; }
+.lane-head h2 { font-size: clamp(2.2rem, 1.4rem + 3.4vw, 4rem); color: var(--lav); }
+.lane-head p { margin-top: 12px; color: var(--lav-soft); font-size: 1.0625rem; }
+.lane-grid { display: grid; gap: 40px; margin-top: clamp(36px, 6vw, 64px); align-items: start; }
+@media (min-width: 900px) { .lane-grid { grid-template-columns: minmax(320px, 440px) 1fr; gap: clamp(40px, 6vw, 96px); } }
+
+.building { position: relative; max-width: 440px; width: 100%; margin: 0 auto; padding-top: 0; }
+.roof { display: block; width: 100%; height: 64px; fill: var(--tiber); }
+.win-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(14px, 4vw, 28px) clamp(16px, 5vw, 34px);
+  background: var(--tiber); padding: 18px clamp(18px, 6vw, 40px) 34px; margin-top: -1px;
+}
+.win {
+  display: block; width: 100%; padding: 0; border: 0; background: none; color: var(--lav); text-align: center;
+  border-radius: 4px;
+}
+.win img {
+  width: 100%; height: auto; aspect-ratio: 474 / 487;
+  border: 5px solid var(--navy); border-radius: 2px;
+  filter: saturate(.8) brightness(.82);
+  transition: filter .2s, transform .2s var(--ease);
+}
+.win span { display: block; margin-top: 8px; font-size: .8125rem; font-weight: 500; line-height: 1.3; color: var(--lav-soft); }
+.win:hover img { filter: none; }
+.win[aria-pressed="true"] img { filter: none; outline: 3px solid var(--mauve); outline-offset: 3px; }
+.win[aria-pressed="true"] span { color: var(--mauve); font-weight: 600; }
+.win:focus-visible { outline-offset: 6px; }
+
+.story { min-height: 18rem; padding-top: 8px; }
+.story-scene { color: var(--lav-soft); font-size: .9375rem; }
+.story-name { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem); margin-top: 8px; }
+.story-text { margin-top: 18px; font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); line-height: 1.55; max-width: 30em; color: var(--lav); }
+.story-taste { margin-top: 18px; font-weight: 500; }
+.story-taste span { color: var(--lav-soft); font-weight: 400; }
+.story-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+@media (prefers-reduced-motion: no-preference) {
+  .story.is-swapping > * { animation: rise .35s var(--ease) both; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+/* Ground: the balcony fence from the pack art, low and quiet. */
+.ground {
+  height: 40px; margin-top: clamp(48px, 8vw, 96px);
+  background: url("../../kit/art/fence-tile-lavender.svg") repeat-x left bottom / auto 34px;
+  opacity: .3;
+}
+
+/* ---------- Section: the back room ---------- */
+.backroom { background: var(--lav); color: var(--ink); padding: clamp(64px, 10vw, 128px) 0 clamp(64px, 9vw, 112px); }
+.backroom-grid { display: grid; gap: 28px; }
+@media (min-width: 900px) { .backroom-grid { grid-template-columns: 1fr 1fr; gap: 40px clamp(40px, 6vw, 96px); } }
+.backroom h2 { font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem); max-width: 14ch; }
+.backroom-text p { font-size: clamp(1.0625rem, 1rem + .3vw, 1.1875rem); color: var(--ink-soft); max-width: 34em; }
+.backroom-text p + p { margin-top: 18px; }
+.same-hour {
+  grid-column: 1 / -1; font-size: clamp(2.4rem, 1.2rem + 5.4vw, 6rem); line-height: 1;
+  margin-top: clamp(24px, 5vw, 56px); padding-top: clamp(24px, 4vw, 40px);
+  border-top: 2px solid var(--navy);
+}
+
+/* ---------- Section: counter strip (phones and tablets) ---------- */
+.counter-strip {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  background: var(--tiber); color: var(--lav);
+  border-top: 5px solid var(--wood);
+  padding-bottom: env(safe-area-inset-bottom);
+  transform: translateY(110%); visibility: hidden;
+  transition: transform .25s var(--ease), visibility 0s .25s;
+}
+.counter-strip.is-on { transform: none; visibility: visible; transition: transform .25s var(--ease); }
+.strip-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 68px; }
+.strip-sum { display: flex; flex-direction: column; line-height: 1.25; }
+.strip-sum span:first-child { font-size: .875rem; color: #c3c0ef; }
+.strip-sum span:last-child { font-weight: 600; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+@media (min-width: 1100px) { .counter-strip { display: none; } }
+
+/* Laptops: get the shelf on the first screen, and let the building sit wide beside its story. */
+@media (min-width: 1100px) {
+  .intro h1 { font-size: 3.5rem; max-width: 20ch; }
+  .shelf-area { margin-top: 20px; }
+  .size-switch { margin-bottom: 22px; }
+}
+@media (min-width: 900px) {
+  .lane-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; }
+  .building { max-width: 640px; }
+  .win-grid { grid-template-columns: repeat(3, 1fr); }
+}

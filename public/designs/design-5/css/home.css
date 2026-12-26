@@ -1,0 +1,151 @@
+/* Home page. The top of the page is one dark table (hero + shop) with the lit bowl on it;
+   the paper sections below hold facts. */
+
+/* ---------- hero ---------- */
+.hero { padding-block: clamp(28px, 5vw, 72px) clamp(32px, 5vw, 64px); }
+.hero-grid { display: grid; gap: 28px; align-items: center; }
+.hero-copy .lead { margin-top: 16px; max-width: 34ch; }
+.hero-cta { margin-top: 24px; }
+.hero-facts {
+  display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 22px;
+  font-size: .9rem; color: var(--lav);
+}
+.hero-facts li { position: relative; padding-left: 15px; }
+.hero-facts li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--mauve); }
+.hero-photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r-l); }
+@media (min-width: 700px) {
+  .hero-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .hero-photo img { aspect-ratio: 4 / 5; }
+}
+@media (min-width: 1000px) {
+  .hero-grid { grid-template-columns: 1fr 1.05fr; gap: 56px; }
+  .hero-photo img { aspect-ratio: 16 / 10; }
+}
+
+/* ---------- shop ---------- */
+.shop { padding-block: clamp(20px, 3vw, 40px) clamp(56px, 8vw, 104px); }
+.shop-head { max-width: 40rem; margin-bottom: 28px; }
+.shop-head p { margin-top: 10px; }
+.shop-grid { display: grid; gap: 28px; align-items: start; }
+.cards { display: grid; gap: 20px; }
+@media (min-width: 620px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) and (max-width: 1119px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* the lit bowl: the one element with a glow, because it is the lamp on the table */
+.bowl-panel { display: none; }
+@media (min-width: 1120px) {
+  .shop-grid { grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; }
+  .bowl-panel {
+    display: block; position: sticky; top: calc(var(--header-h) + 16px);
+    max-height: calc(100dvh - var(--header-h) - 32px); overflow-y: auto;
+    padding: 22px 22px 0; border-radius: var(--r-l);
+    background: var(--lav); color: var(--depths); --focus: var(--depths);
+    box-shadow: 0 0 0 6px rgba(214, 210, 255, .14), 0 0 70px rgba(214, 210, 255, .22);
+  }
+  .bowl-panel .panel-sub { margin: 2px 0 18px; }
+}
+
+/* ---------- flavour card ---------- */
+.card {
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: var(--r-l); background: var(--t); color: var(--depths); --focus: var(--depths);
+}
+.card-art {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: center;
+  padding: 18px; background: color-mix(in srgb, var(--c) 72%, #060b28);
+}
+.card-pack { width: 100%; height: 210px; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .35)); }
+.card-window { width: 100%; height: auto; aspect-ratio: 474 / 487; border: 4px solid var(--depths); border-radius: 6px; }
+.card-body { display: flex; flex-direction: column; flex: 1; padding: 18px 18px 14px; }
+.card-body .h3 a { text-decoration: none; }
+.card-body .h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.taste { margin-top: 6px; font-weight: 600; color: var(--c); }
+.story-line { margin-top: 8px; }
+.segs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: auto 0 0; padding: 16px 0 12px; border: 0; }
+.seg { position: relative; }
+.seg input { position: absolute; inset: 0; opacity: 0; margin: 0; }
+.seg span {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 54px; padding: 6px 4px; border: 2px solid var(--c); border-radius: 10px;
+  font-size: .85rem; font-weight: 500; line-height: 1.25; text-align: center;
+  transition: background-color .15s, color .15s;
+}
+.seg b { font-size: .95rem; }
+.seg:hover span { background: color-mix(in srgb, var(--c) 12%, transparent); }
+.seg input:checked + span { background: var(--c); color: #fff; }
+.seg input:focus-visible + span { outline: 3px solid var(--depths); outline-offset: 2px; }
+.add { width: 100%; justify-content: space-between; background: var(--c); color: #fff; }
+.add:hover { background: color-mix(in srgb, var(--c) 82%, #000); }
+.add.is-added { background: var(--depths); color: var(--lav); }
+.more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-weight: 500; font-size: .925rem; }
+@media (max-width: 380px) { .card-pack { height: 180px; } }
+
+/* ---------- makhana ---------- */
+.makhana { padding-block: clamp(56px, 8vw, 104px) clamp(32px, 4vw, 48px); }
+.makhana-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; align-items: end; }
+.makhana-copy { grid-column: 1 / -1; max-width: 36rem; }
+.makhana-copy .lead { margin-top: 14px; }
+.makhana-copy p + p { margin-top: 12px; }
+.makhana figure figcaption { margin-top: 10px; font-size: .875rem; }
+/* crop the raw pack down to its clear window, so only the kernels show */
+/* The pack's clear window is a band about 120 px tall in the 788 x 1100 photo
+   (y 745 to 865). The crop is 2:1 and shows y 758 to 866, x 178 to 610, so only
+   kernels appear. Margin percentages are relative to the crop's width. */
+.makhana-raw .crop { position: relative; aspect-ratio: 2 / 1; overflow: hidden; border-radius: var(--r-l); background: #ece9df; }
+.makhana-raw img { position: absolute; top: 0; left: 0; max-width: none; width: 364.8%; height: auto; margin-left: -132.4%; margin-top: -351%; }
+.makhana-hand img { width: 100%; aspect-ratio: 1; object-fit: contain; object-position: 50% 100%; }
+@media (min-width: 860px) {
+  .makhana-grid { grid-template-columns: 1.2fr .9fr .9fr; gap: 40px; }
+  .makhana-copy { grid-column: auto; align-self: center; }
+}
+
+/* ---------- sizes ---------- */
+.sizes { padding-block: 0 clamp(56px, 8vw, 104px); }
+.sizes .dashes { margin-bottom: clamp(40px, 6vw, 72px); }
+.sizes-head { max-width: 40rem; }
+.sizes-head p { margin-top: 10px; }
+.size-list { display: grid; gap: 14px; margin-top: 28px; }
+.size { display: grid; grid-template-columns: 104px 1fr; gap: 16px; align-items: center; }
+.size-img { display: flex; justify-content: center; height: 140px; padding: 10px; border-radius: var(--r-m); background: var(--t); }
+.size-img img { width: auto; max-width: 100%; height: 100%; object-fit: contain; }
+.size-name { font: 600 1.05rem/1.3 var(--sans); }
+.size-price { font-size: 1.6rem; line-height: 1.2; margin-top: 2px; }
+.size-note { margin-top: 2px; }
+@media (min-width: 700px) {
+  .size-list { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .size { grid-template-columns: 1fr; }
+  .size-img { height: 240px; padding: 18px; }
+}
+.one-each {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px;
+  margin-top: 32px; padding: 20px 22px; border: 2px dashed var(--depths); border-radius: var(--r-m);
+}
+.one-each > div { max-width: 40rem; }
+.one-each .btn { gap: .9em; }
+.one-each .btn .price { padding-left: .9em; border-left: 1px solid rgba(214, 210, 255, .4); }
+.one-each .btn.is-added { background: var(--teal); }
+
+/* ---------- story ---------- */
+.story { padding-block: clamp(64px, 9vw, 120px); }
+.story-title { max-width: 20ch; }
+.story-lives { display: grid; gap: 24px; margin-top: 36px; }
+.life .label { color: var(--mauve); margin-bottom: 6px; }
+.life p:last-child { font-size: 1.05rem; }
+.story-hour { margin-top: 28px; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.8rem); color: var(--mauve); }
+.story-bowl { display: grid; gap: 22px; margin-top: clamp(40px, 6vw, 72px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid rgba(214, 210, 255, .25); }
+.story-bowl img { width: min(100%, 300px); border: 5px solid #000; border-radius: 6px; }
+.story-bowl blockquote { margin: 0; font-family: var(--display); font-size: clamp(1.45rem, 1.2rem + 1vw, 2rem); line-height: 1.25; max-width: 28ch; }
+.story-bowl figcaption .small { margin-top: 14px; max-width: 40ch; }
+@media (min-width: 760px) {
+  .story-lives { grid-template-columns: 1fr 1fr; gap: 48px; }
+  .story-bowl { grid-template-columns: 300px 1fr; gap: 48px; align-items: center; }
+}
+
+/* ---------- small print ---------- */
+.small-print { padding-block: clamp(56px, 8vw, 104px); }
+.print-list { display: grid; gap: 0 48px; margin-top: 28px; }
+.print-list > div { padding: 16px 0; border-top: 1px dashed rgba(6, 11, 40, .5); }
+.print-list dt { font-weight: 600; }
+.print-list dd { margin-top: 2px; max-width: 46ch; }
+.print-list a { color: var(--teal); font-weight: 500; }
+@media (min-width: 760px) { .print-list { grid-template-columns: 1fr 1fr; } }
