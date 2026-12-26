@@ -5,8 +5,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { useParams, notFound } from "next/navigation";
 import { useState } from "react";
-import { ArrowLeft, Droplet, Shield, ShoppingCart } from "lucide-react";
-import { products, ProductSize, RelatedProduct, QuickCommerce } from "@/data/products";
+import { ArrowLeft, Droplet, Shield } from "lucide-react";
+import { products, ProductSize, RelatedProduct } from "@/data/products";
+import { mailto } from "@/lib/company";
 
 export default function ProductPage() {
   const params = useParams();
@@ -64,7 +65,7 @@ export default function ProductPage() {
             className="w-full md:w-1/2 text-center md:text-left"
           >
             <h1 className="text-5xl md:text-7xl font-display text-foreground mb-6 leading-tight">{product.name}</h1>
-            <p className="text-2xl text-warm font-display italic mb-6">&ldquo;{product.heartCopy}&rdquo;</p>
+            <p className="text-2xl text-warm font-display italic mb-6">{product.heartCopy}</p>
             <p className="text-lg text-muted font-body leading-relaxed max-w-lg mx-auto md:mx-0">
               {product.description}
             </p>
@@ -79,26 +80,28 @@ export default function ProductPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
             
             <div>
-              <h3 className="text-sm font-bold tracking-widest uppercase text-muted mb-6">What&apos;s Inside</h3>
+              <h3 className="text-sm font-bold tracking-widest uppercase text-muted mb-6">What’s Inside</h3>
               <p className="text-foreground text-lg leading-relaxed mb-8 bg-background/50 p-6 rounded-xl border border-muted/10">
                 {product.ingredients}
               </p>
               <div className="flex items-start gap-4">
                 <Shield className="text-accent flex-shrink-0 mt-1" size={24} />
                 <div>
-                  <h4 className="text-foreground font-medium mb-1">Honest Transparency</h4>
-                  <p className="text-sm text-muted">We don&apos;t hide behind chemical names. Everything you taste is right there on the label.</p>
+                  <h4 className="text-foreground font-medium mb-1">Allergens</h4>
+                  <p className="text-base text-foreground">{product.allergens}</p>
                 </div>
               </div>
             </div>
 
+            {product.category !== "Raw Makhana" && (
             <div className="bg-brand-cream text-black p-8 md:p-10 rounded-2xl flex flex-col justify-center">
               <Droplet className="text-amber-600 mb-6" size={32} />
-              <h3 className="text-2xl font-display mb-4">Roasted in Olive Oil.</h3>
+              <h3 className="text-2xl font-display mb-4">Roasted in olive oil.</h3>
               <p className="opacity-80 leading-relaxed">
-                Most brands use cheap, refined oils that leave you feeling sluggish. We use olive oil for a cleaner, lighter roast that respects your body. It&apos;s an indulgence that actually feels good.
+                Light and crisp, without the heaviness of fried snacks.
               </p>
             </div>
+            )}
 
           </div>
         </div>
@@ -111,65 +114,36 @@ export default function ProductPage() {
           <div className="bg-surface border border-muted/10 rounded-3xl p-8 md:p-12 mb-16 shadow-xl">
             <h3 className="text-3xl font-display text-foreground mb-8 font-accent">Make it yours</h3>
             
-            {product.sizes.length > 0 ? (
-              <>
-                <div className="flex justify-center gap-4 mb-8">
-                  {product.sizes.map((s: ProductSize) => (
-                    <button
-                      key={s.size}
-                      onClick={() => { setSelectedSize(s.size); }}
-                      aria-label={`Select size ${s.size}`}
-                      className={`px-8 py-4 rounded-xl border transition-all ${
-                        selectedSize === s.size 
-                          ? "border-accent bg-accent/10 text-foreground shadow-[0_0_15px_rgba(107,92,231,0.2)]" 
-                          : "border-muted/10 text-muted hover:border-muted/30"
-                      }`}
-                    >
-                      <span className="block text-xl font-bold mb-1">{s.size}</span>
-                      <span className="block text-sm opacity-70">{s.price}</span>
-                    </button>
-                  ))}
-                </div>
+            <div className="flex flex-wrap justify-center gap-4 mb-8">
+              {product.sizes.map((s: ProductSize) => (
+                <button
+                  key={s.size}
+                  onClick={() => { setSelectedSize(s.size); }}
+                  aria-label={`Select size ${s.size}`}
+                  className={`px-8 py-4 rounded-xl border transition-all ${
+                    selectedSize === s.size 
+                      ? "border-accent bg-accent/10 text-foreground shadow-[0_0_15px_rgba(107,92,231,0.2)]" 
+                      : "border-muted/10 text-muted hover:border-muted/30"
+                  }`}
+                >
+                  <span className="block text-xl font-bold mb-1">{s.size}</span>
+                  {s.price && <span className="block text-sm opacity-70">{s.price}</span>}
+                </button>
+              ))}
+            </div>
 
-                <div className="flex flex-col items-center gap-4">
-                  <p className="text-2xl text-foreground mb-4">Total: {currentPrice}</p>
-                  <button 
-                    aria-label="Express interest in this product"
-                    className="w-full md:w-auto px-12 py-5 bg-accent hover:bg-accent-hover text-white rounded-full font-medium text-lg transition-transform transform hover:scale-105 shadow-lg shadow-accent/20 active:scale-95 mb-12"
-                  >
-                    I&apos;m interested
-                  </button>
-                </div>
-              </>
-            ) : (
-              <div className="py-8 mb-12">
-                <p className="text-accent font-display text-2xl mb-4 italic">&ldquo;Coming soon to your quiet hours.&rdquo;</p>
-                <button className="px-10 py-4 border border-accent/30 text-muted rounded-full hover:bg-accent/5 transition-colors">Keep me posted</button>
-              </div>
-            )}
-
-            {/* Quick Commerce Links */}
-            {product.quickCommerce && (
-              <div className="pt-8 border-t border-muted/10 flex flex-col items-center gap-6">
-                <div className="flex items-center gap-2 text-muted uppercase tracking-[0.2em] text-xs font-bold">
-                  <ShoppingCart size={14} />
-                  <span>Find us on</span>
-                </div>
-                <div className="flex flex-wrap justify-center gap-4 md:gap-8">
-                  {product.quickCommerce.map((qc: QuickCommerce) => (
-                    <a 
-                      key={qc.name}
-                      href={qc.url} 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="px-6 py-2.5 bg-background rounded-full text-xs font-bold text-foreground border border-muted/10 hover:border-accent hover:text-accent transition-all transform hover:-translate-y-1"
-                    >
-                      {qc.name}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            )}
+            <div className="flex flex-col items-center gap-4">
+              <p className="text-2xl text-foreground mb-4">
+                {currentPrice ? <>{currentPrice} <span className="block text-sm text-muted mt-1">MRP, inclusive of all taxes</span></> : "Price coming soon"}
+              </p>
+              <a
+                href={mailto(`I’m interested in ${product.name}`, `Pack: ${product.name}, ${selectedSize}\nHow many: `)}
+                className="w-full md:w-auto px-12 py-5 bg-accent hover:bg-accent-hover text-white rounded-full font-medium text-lg transition-transform transform hover:scale-105 shadow-lg shadow-accent/20 active:scale-95"
+              >
+                I’m interested
+              </a>
+              <p className="text-sm text-muted">Online ordering opens soon. This opens an email to us.</p>
+            </div>
           </div>
 
           {/* You Might Also Like */}

@@ -136,6 +136,15 @@ h1, h2, h3, h4, h5, h6, .font-display {
   z-index: 1;
 }
 
+/* The cream panels stay cream with dark text in both themes. */
+.day-mode .bg-brand-cream {
+  background-color: #faf5e9;
+}
+
+.bg-brand-cream :is(h1, h2, h3, h4, h5, h6, .font-display) {
+  color: #060b28;
+}
+
 .font-accent {
   font-family: var(--font-accent);
 }

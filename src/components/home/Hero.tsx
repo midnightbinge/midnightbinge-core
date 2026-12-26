@@ -10,22 +10,22 @@ const slides = [
     id: 1,
     type: "emotion",
     image: "/lifestyle/01.png",
-    tagline: "Better that feels good.",
-    subline: "Premium makhana, roasted in olive oil for your quietest hours."
+    tagline: "Better that feels good",
+    subline: "Makhana for the quiet part of the night."
   },
   {
     id: 2,
     type: "mockup",
     image: "/products/peri_peri_rush.png",
-    tagline: "The Honest Crunch",
-    subline: "Bold flavors that respect your body. Sourced with care."
+    tagline: "An honest crunch",
+    subline: "Six flavours, roasted in olive oil."
   },
   {
     id: 3,
     type: "emotion",
     image: "/lifestyle/03.png",
-    tagline: "Real Food for Real Nights",
-    subline: "Snacking evolved for the bold and the beautiful."
+    tagline: "Real food for real nights",
+    subline: "For nights that end too late and mornings that come too soon."
   }
 ];
 

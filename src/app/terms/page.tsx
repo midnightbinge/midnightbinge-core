@@ -18,20 +18,20 @@ export default function TermsPage() {
 
         <div className="prose prose-invert max-w-none space-y-8 text-muted leading-relaxed">
           <p className="text-xl text-foreground italic font-display">
-            &ldquo;By using this site, you&apos;re joining the Midnight community. We ask that you respect our space as much as we respect your time.&rdquo;
+            Look around for as long as you like. These are the few rules that come with it.
           </p>
 
           <section>
             <h2 className="text-2xl font-display text-foreground mb-4">1. Acceptance of Terms</h2>
             <p>
-              By accessing and using this website, you agree to comply with and be bound by these terms. If you do not agree, please do not use our services.
+              This website is run by Midnight Solutions LLP, B-10, 1st Floor, Mahendru Enclave, Delhi 110009. By accessing and using it, you agree to comply with and be bound by these terms. If you do not agree, please do not use our services.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-display text-foreground mb-4">2. Intellectual Property</h2>
             <p>
-              All content on this site, including the &apos;Midnight&apos; logo, designs, and copy, are the property of Midnight Binge and are protected by copyright laws.
+              All content on this site, including the ’Midnight’ logo, designs, and copy, are the property of Midnight Solutions LLP and are protected by copyright laws.
             </p>
           </section>
 
@@ -45,12 +45,19 @@ export default function TermsPage() {
           <section>
             <h2 className="text-2xl font-display text-foreground mb-4">4. Limitation of Liability</h2>
             <p>
-              Midnight Binge shall not be liable for any damages arising out of the use or inability to use this website.
+              Midnight Solutions LLP shall not be liable for any damages arising out of the use or inability to use this website.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-2xl font-display text-foreground mb-4">5. Prices</h2>
+            <p>
+              Prices are in Indian rupees. They are MRP, inclusive of all taxes.
             </p>
           </section>
 
           <p className="pt-12 border-t border-white/5 text-sm uppercase tracking-widest opacity-50">
-            Last Updated: March 2026
+            Last Updated: December 2026
           </p>
         </div>
       </section>

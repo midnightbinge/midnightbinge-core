@@ -56,7 +56,7 @@ export function Navbar() {
     { name: "Home", path: "/" },
     { name: "The Range", path: "/range" },
     { name: "Midnight Story", path: "/story" },
-    { name: "What's Inside", path: "/whats-inside" },
+    { name: "What’s Inside", path: "/whats-inside" },
     { name: "Gifts", path: "/gifts" },
     { name: "Contact", path: "/contact" },
   ];

@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   
   // Use a static release date instead of dynamic new Date() to avoid 
   // sending "everything changed" signals to search engines on every crawl.
-  const releaseDate = new Date('2026-03-14');
+  const releaseDate = new Date('2026-12-26');
 
   const productUrls = products.map((product) => ({
     url: `${baseUrl}/range/${product.slug}`,
@@ -22,6 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/whats-inside',
     '/gifts',
     '/contact',
+    '/shipping',
+    '/returns',
     '/privacy',
     '/terms',
   ].map((url) => ({

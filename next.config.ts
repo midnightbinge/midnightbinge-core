@@ -12,6 +12,11 @@ const nextConfig: NextConfig = {
         destination: '/range/feisty-korean-crispo',
         permanent: true,
       },
+      // Old flavour names, before the pack names were final.
+      { source: '/range/thai-sweet-chilli', destination: '/range/thai-sweet-heat', permanent: true },
+      { source: '/range/cheddar-cheese-comfort', destination: '/range/cheddar-cheezy-comfort', permanent: true },
+      { source: '/range/tandoor-barbeque', destination: '/range/tandoori-barbeque', permanent: true },
+      { source: '/range/truffle', destination: '/range', permanent: false },
       // Design drafts for the founders. Static files live in public/designs.
       {
         source: '/designs',

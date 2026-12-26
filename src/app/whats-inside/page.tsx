@@ -22,7 +22,7 @@ export default function WhatsInsidePage() {
           variants={fadeUp}
           className="text-5xl md:text-7xl font-display text-foreground mb-6"
         >
-          What&apos;s Inside<span className="text-accent">.</span>
+          What’s Inside<span className="text-accent">.</span>
         </motion.h1>
         <motion.p 
           initial="hidden"
@@ -31,7 +31,7 @@ export default function WhatsInsidePage() {
           variants={fadeUp}
           className="text-xl md:text-2xl text-muted font-display italic max-w-2xl mx-auto"
         >
-          &ldquo;Because knowing what you&apos;re reaching for shouldn&apos;t feel like a lecture. <span className="text-accent font-accent not-italic">It should feel like a choice.</span>&rdquo;
+          Knowing what you’re eating shouldn’t feel like a lecture. <span className="text-accent font-accent not-italic">So here it is, simply.</span>
         </motion.p>
       </section>
 
@@ -47,12 +47,12 @@ export default function WhatsInsidePage() {
           <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 transition-transform">
             <Wheat size={120} />
           </div>
-          <h2 className="text-3xl md:text-4xl font-display text-foreground mb-6">Honest Ingredients</h2>
+          <h2 className="text-3xl md:text-4xl font-display text-foreground mb-6">Honest ingredients</h2>
           <p className="text-muted text-lg leading-relaxed mb-6">
-            Sourced from the wetlands of Bihar, makhana (popped lotus seeds) has been a staple of Indian wellness for centuries. It&apos;s naturally light, packs a satisfying crunch, and carries flavor without the heavy, sluggish feeling of traditional snacks.
+            Makhana are popped lotus seeds. On our packs we also call them foxnuts. They’re light and crisp, with a gentle crunch that takes flavour well.
           </p>
           <p className="text-foreground font-accent text-xl">
-            &ldquo;If you can&apos;t say it, we don&apos;t use it.&rdquo;
+            The full label is on each makhana’s page.
           </p>
         </motion.div>
 
@@ -67,12 +67,12 @@ export default function WhatsInsidePage() {
           <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 transition-transform">
             <Droplets size={120} />
           </div>
-          <h2 className="text-3xl md:text-4xl font-display text-foreground mb-6">Roasted in Olive Oil</h2>
+          <h2 className="text-3xl md:text-4xl font-display text-foreground mb-6">Roasted in olive oil</h2>
           <p className="text-muted text-lg leading-relaxed mb-6">
-            Refined oils are cheap, but they often leave a heavy aftertaste. We use olive oil for a cleaner roast that respects your body. It&apos;s an indulgence that actually feels good when the night ends.
+            We roast our makhana in olive oil and never fry it. It stays light, without the heaviness of fried snacks.
           </p>
           <p className="text-foreground font-accent text-xl">
-            &ldquo;Better fats. Better crunch.&rdquo;
+            Light, crisp, and real.
           </p>
         </motion.div>
       </section>
@@ -81,14 +81,14 @@ export default function WhatsInsidePage() {
       <section className="py-32 relative overflow-hidden">
         <div className="brand-pattern-bg opacity-[0.02]" />
         <div className="container mx-auto px-6 md:px-12 text-center relative z-10">
-          <h2 className="text-4xl md:text-6xl font-display text-foreground mb-20">The Honest Process</h2>
+          <h2 className="text-4xl md:text-6xl font-display text-foreground mb-20">How we make it</h2>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12">
             {[
-              { icon: Box, title: "Sourced", desc: "Handpicked from the finest farms in Bihar." },
-              { icon: Flame, title: "Popped", desc: "Gently popped to achieve maximum airy crunch." },
-              { icon: Droplets, title: "Roasted", desc: "Slow-roasted in premium olive oil, never fried." },
-              { icon: Wheat, title: "Seasoned", desc: "Tossed in bold, honest spice blends." }
+              { icon: Box, title: "Sourced", desc: "Good makhana, chosen with care." },
+              { icon: Flame, title: "Popped", desc: "Lotus seeds, popped until they’re light." },
+              { icon: Droplets, title: "Roasted", desc: "Slowly, in olive oil." },
+              { icon: Wheat, title: "Seasoned", desc: "In one of six flavours." }
             ].map((step, i) => (
               <motion.div 
                 key={i} 
@@ -113,22 +113,21 @@ export default function WhatsInsidePage() {
       {/* HAND: The Difference */}
       <section className="container mx-auto px-6 md:px-12 py-32 relative z-10">
         <div className="max-w-4xl mx-auto text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-display text-foreground mb-6">The Midnight Standard</h2>
-          <p className="text-lg text-muted italic font-accent">&ldquo;A side-by-side look at how we reimagine your midnight pause.&rdquo;</p>
+          <h2 className="text-4xl md:text-5xl font-display text-foreground mb-6">Roasted, not fried</h2>
+          <p className="text-lg text-muted italic font-accent">The same late-night craving, made two ways.</p>
         </div>
         
         <div className="max-w-4xl mx-auto bg-surface rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
           <div className="grid grid-cols-3 bg-background/50 p-6 md:p-8 border-b border-white/10 text-[10px] md:text-sm font-bold tracking-widest uppercase text-muted">
-            <div>The Standard</div>
+            <div>Fried snacks</div>
             <div className="text-center">Midnight</div>
-            <div className="text-right">Focus</div>
+            <div className="text-right">What changes</div>
           </div>
           
           {[
-            { label: "Oil", us: "Olive Oil", them: "Refined Oils" },
+            { label: "Oil", us: "Olive oil", them: "Refined oil" },
             { label: "Cooking", us: "Roasted", them: "Fried" },
-            { label: "Flavor", us: "Real Spices", them: "Artificial Seasoning" },
-            { label: "Aftertaste", us: "Clean", them: "Heavy" }
+            { label: "Aftertaste", us: "Light", them: "Heavy" }
           ].map((row, i) => (
             <div key={i} className="grid grid-cols-3 p-6 md:p-8 border-b border-white/5 last:border-0 items-center">
               <div className="text-muted font-medium text-sm md:text-base">{row.them}</div>
@@ -139,7 +138,7 @@ export default function WhatsInsidePage() {
         </div>
 
         <div className="mt-20 text-center">
-          <p className="font-accent text-3xl text-foreground mb-8">Ready for a better crunch?</p>
+          <p className="font-accent text-3xl text-foreground mb-8">Find the one that sounds like you.</p>
           <Link 
             href="/range"
             className="inline-block px-12 py-5 bg-accent text-white rounded-full font-medium text-lg shadow-lg shadow-accent/20 hover:bg-accent-hover transition-all transform hover:scale-105 active:scale-95"

@@ -9,21 +9,21 @@ const categories = [
   {
     name: "Roasted Makhana",
     slug: "flavoured-makhana",
-    desc: "Bold flavors, signature crunch.",
+    desc: "Six flavours, roasted in olive oil.",
     image: "/products/thai_sweet_chilli.png",
     color: "from-accent/20"
   },
   {
     name: "Raw Makhana",
     slug: "raw-makhana",
-    desc: "Pure, honest, and unflavoured.",
+    desc: "Plain makhana, to roast or cook with.",
     image: "/products/raw_makhana.png",
     color: "from-warm/20"
   },
   {
     name: "Cripso",
     slug: "cripso",
-    desc: "The next generation of crunch.",
+    desc: "Light, crunchy puffs made from makhana.",
     image: "/products/achari_punch_crispo.png",
     color: "from-secondary/40"
   }
@@ -40,7 +40,7 @@ export function BestSellers() {
             Explore the <span className="text-accent">Range</span>
           </h2>
           <p className="text-muted text-lg max-w-2xl mx-auto italic font-accent">
-            &ldquo;From the bold heat of Peri Peri to the simple honesty of Raw Makhana. Find your category.&rdquo;
+            Something bold, something plain, or something in between.
           </p>
         </div>
         
