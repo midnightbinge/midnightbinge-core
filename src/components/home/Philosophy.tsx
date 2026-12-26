@@ -11,7 +11,7 @@ const beliefs = [
   },
   {
     title: "Honesty",
-    desc: "Roasted in olive oil, seasoned with care. We print the full label on every makhana’s own page.",
+    desc: "Roasted in olive oil, seasoned with care. Every makhana’s page lists its ingredients and allergens.",
     icon: ShieldCheck
   },
   {

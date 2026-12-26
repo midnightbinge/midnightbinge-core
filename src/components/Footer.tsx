@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useTheme } from "./ThemeProvider";
-import { InstagramIcon, LinkedinIcon, YoutubeIcon } from "./SocialIcons";
+import { InstagramIcon, LinkedinIcon } from "./SocialIcons";
 import { COMPANY } from "@/lib/company";
 
 export function Footer() {
@@ -59,9 +59,6 @@ export function Footer() {
             </a>
             <a href="https://www.linkedin.com/company/midnight-solution/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-muted/20 flex items-center justify-center hover:bg-accent/10 hover:border-accent transition-all group" aria-label="LinkedIn">
               <LinkedinIcon />
-            </a>
-            <a href="https://youtube.com/@midnightbinge" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-muted/20 flex items-center justify-center hover:bg-accent/10 hover:border-accent transition-all group" aria-label="YouTube">
-              <YoutubeIcon />
             </a>
           </div>
         </div>

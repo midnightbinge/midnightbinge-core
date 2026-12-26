@@ -31,7 +31,7 @@ export default function TermsPage() {
           <section>
             <h2 className="text-2xl font-display text-foreground mb-4">2. Intellectual Property</h2>
             <p>
-              All content on this site, including the ’Midnight’ logo, designs, and copy, are the property of Midnight Solutions LLP and are protected by copyright laws.
+              All content on this site, including the Midnight logo, designs, and copy, are the property of Midnight Solutions LLP and are protected by copyright laws.
             </p>
           </section>
 

@@ -52,7 +52,7 @@ export default function WhatsInsidePage() {
             Makhana are popped lotus seeds. On our packs we also call them foxnuts. They’re light and crisp, with a gentle crunch that takes flavour well.
           </p>
           <p className="text-foreground font-accent text-xl">
-            The full label is on each makhana’s page.
+            Ingredients and allergens are on each makhana’s page.
           </p>
         </motion.div>
 
@@ -125,9 +125,8 @@ export default function WhatsInsidePage() {
           </div>
           
           {[
-            { label: "Oil", us: "Olive oil", them: "Refined oil" },
-            { label: "Cooking", us: "Roasted", them: "Fried" },
-            { label: "Aftertaste", us: "Light", them: "Heavy" }
+            { label: "Cooking", us: "Roasted in olive oil", them: "Fried" },
+            { label: "How it feels", us: "Light", them: "Heavy" }
           ].map((row, i) => (
             <div key={i} className="grid grid-cols-3 p-6 md:p-8 border-b border-white/5 last:border-0 items-center">
               <div className="text-muted font-medium text-sm md:text-base">{row.them}</div>

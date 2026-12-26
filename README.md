@@ -1,6 +1,6 @@
 # Midnight Binge — Brand Website
 
-The official website for **Midnight Binge**, a premium makhana snack brand crafted for real moments. Built with Next.js, TypeScript, and Tailwind CSS.
+The official website for **Midnight Binge**, a makhana snack brand from Delhi. Built with Next.js, TypeScript, and Tailwind CSS.
 
 **Live:** [midnightbinge.com](https://midnightbinge.com)
 

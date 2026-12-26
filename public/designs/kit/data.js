@@ -232,7 +232,6 @@ window.MIDNIGHT = {
  "delivery": {
   "free_from": 500,
   "fee_below": 49,
-  "fee_note": "The fee is a placeholder until the founders confirm it.",
   "text": "Ships from Delhi within 24 hours. Arrives in about 3 to 5 days, all over India."
  },
  "offer": {
@@ -271,6 +270,5 @@ window.MIDNIGHT = {
    "Fiesty Korean",
    "Garlic Bread"
   ],
-  "note": "Cripso is not on sale yet. You may leave it out. If you show it, no price and no buy button."
  }
 };

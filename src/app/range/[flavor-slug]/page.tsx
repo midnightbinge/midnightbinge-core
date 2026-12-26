@@ -93,7 +93,7 @@ export default function ProductPage() {
               </div>
             </div>
 
-            {product.category !== "Raw Makhana" && (
+            {product.category === "Roasted Makhana" && (
             <div className="bg-brand-cream text-black p-8 md:p-10 rounded-2xl flex flex-col justify-center">
               <Droplet className="text-amber-600 mb-6" size={32} />
               <h3 className="text-2xl font-display mb-4">Roasted in olive oil.</h3>

@@ -84,7 +84,7 @@
       const discount = Math.round(subtotal * 10) / 100; // "10% off at launch, taken off in the cart"
       const goods = subtotal - discount;
       const freeFrom = D.delivery.free_from;
-      // TODO: fee_below is a placeholder until the founders confirm it (data.json delivery.fee_note).
+      // The fee is a stand-in for now.
       const delivery = lines.length === 0 || goods >= freeFrom ? 0 : D.delivery.fee_below;
       return {
         subtotal, discount, goods, delivery,

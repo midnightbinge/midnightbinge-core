@@ -114,7 +114,7 @@
 
   /* ---------- Counter: how this shop works ---------- */
   const free = S.money(D.delivery.free_from * 100);
-  const fee = S.money(D.delivery.fee_below * 100); // placeholder fee per data.delivery.fee_note
+  const fee = S.money(D.delivery.fee_below * 100); // a stand-in for now
   const rules = [
     ['Delivery', D.delivery.text, `Free from ${free}. Below that, it's ${fee}.`],
     ['Launch offer', offerLine + '.', 'It shows up as its own line on your bill.'],

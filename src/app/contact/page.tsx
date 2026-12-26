@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { COMPANY, emailForm } from "@/lib/company";
+import { InstagramIcon, LinkedinIcon } from "@/components/SocialIcons";
 
 const tabs = ["General", "Wholesale & Distribution", "Gifting", "Press & Collabs"];
 
@@ -110,8 +111,8 @@ export default function ContactPage() {
           </div>
           <p className="text-muted">{COMPANY.name}<br />{COMPANY.address}</p>
           <div className="flex gap-4">
-            <a href="https://www.instagram.com/midnightbinge.in" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-surface border border-white/10 flex items-center justify-center hover:border-accent hover:text-accent transition-all">IG</a>
-            <a href="https://www.linkedin.com/company/midnight-solution/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-surface border border-white/10 flex items-center justify-center hover:border-accent hover:text-accent transition-all">LI</a>
+            <a href="https://www.instagram.com/midnightbinge.in" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-surface border border-white/10 flex items-center justify-center hover:border-accent hover:text-accent transition-all group" aria-label="Instagram"><InstagramIcon /></a>
+            <a href="https://www.linkedin.com/company/midnight-solution/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-surface border border-white/10 flex items-center justify-center hover:border-accent hover:text-accent transition-all group" aria-label="LinkedIn"><LinkedinIcon /></a>
           </div>
         </div>
 
